@@ -1,0 +1,190 @@
+\section*{Open problems}
+
+\begin{enumerate}
+\item The size of the peak. \Cref{thm:main} gives a height of order $\ell\kappa^2$ with $\ell$ small, far below the
+values seen. The loss is in two places: the near pairs are bounded by $|n_{ab}|\le N$, and the curve is compared with
+a straight line. Can either be replaced by information on the eigenvectors of the position operator?
+\item Small $\beta$. \Cref{cor:allbeta} needs a one cut regular potential. Prove the estimate \eqref{eq:wegner} for
+$\beta<1$ in the other cases, a double well for instance.
+\item Other matrices. \Cref{thm:anyvector} is for Wigner matrices with all moments finite, sub-Gaussian ones in the
+Hermitian case. Prove the peak for a single vertex or site of a sparse graph or a band matrix, and for every start vector of a Wigner
+matrix whose entries have only a few moments. The proof takes its bounds on the moments of the eigenvector weights from a
+theorem about Wigner matrices with all moments finite. For band matrices of width far below $N^{1/2}$, where the eigenvectors are
+expected to be localised, it is not known whether the peak goes away.
+\item Many-body systems. For the Sachdev--Ye--Kitaev model, is \eqref{eq:rep} true with $N$ replaced by the dimension?
+A proof would give the peak for a model with few body interactions.
+\item One peak. The theorem gives a time at which the curve is above its average. Show that for the unitary ensemble
+there is a single maximum of the limit curve followed by a descent.
+\end{enumerate}
+
+\section*{Code and data availability}
+The programs which produce every figure and every number quoted, with their random seeds, are at
+\url{https://github.com/yspennstate/krylov-peak-level-repulsion}. Math Brain, a shared research memory, is at \url{https://github.com/yspennstate/math-brain-public}, and
+the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\begingroup\large\section*{Declaration of generative AI and AI-assisted technologies}\par\endgroup
+This paper is part of a broader research project on AI proving mathematical problems. An agent running Claude Sonnet
+5.6 (Anthropic), working through Math Brain~\cite{MathBrainRepo,MathBrainPaper} on the Brain
+framework~\cite{BrainFramework} under the author's direction, proposed the statements and wrote the proofs, the
+programs and the text. Other agents running Claude Sonnet 5.6 checked the proofs. The paper builds on the notion of
+spread complexity and the peak proposed by Balasubramanian, Caputa, Mag\'an and Wu~\cite{BCMW}. The proofs rest on
+results of Aizenman, Peled, Schenker, Shamis and Sodin~\cite{APSSS} and Peled, Schenker, Shamis and Sodin~\cite{PSSS}
+on the number of eigenvalues in short intervals. For $\beta$-ensembles they use Bourgade, Mody and Pain~\cite{BMoP}.
+The resolvent bounds for Wigner matrices are due to G\"otze, Naumov and Tikhomirov~\cite{GNT} and to Cacciapuoti,
+Maltsev and Schlein~\cite{CMS}. Universality is taken from Aggarwal~\cite{Aggarwal}, from Bourgade, Erd\H{o}s, Yau
+and Yin~\cite{BEYY} and, for sparse graphs, from Huang, Landon and Yau~\cite{HLY}. The eigenvector estimates are those
+of Bourgade and Yau~\cite{BY2} and of Bloemendal, Erd\H{o}s, Knowles, Yau and Yin~\cite{BEKYY}, and the band matrix
+results those of Yau and Yin~\cite{YY}. Those results are theirs. The author
+set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{PCASA} D.~E.~Parker, X.~Cao, A.~Avdoshkin, T.~Scaffidi and E.~Altman, A universal operator growth hypothesis,
+\emph{Phys. Rev. X} \textbf{9} (2019), 041017. \href{https://arxiv.org/abs/1812.08657}{arXiv:1812.08657}.
+\bibitem{BCMW} V.~Balasubramanian, P.~Caputa, J.~M.~Magan and Q.~Wu, Quantum chaos and the complexity of spread of
+states, \emph{Phys. Rev. D} \textbf{106} (2022), 046007. \href{https://arxiv.org/abs/2202.06957}{arXiv:2202.06957}.
+\bibitem{Susskind} L.~Susskind, Computational complexity and black hole horizons, \emph{Fortschr. Phys.}
+\textbf{64} (2016), 24. \href{https://arxiv.org/abs/1402.5674}{arXiv:1402.5674}.
+\bibitem{RSSS} E.~Rabinovici, A.~S\'anchez-Garrido, R.~Shir and J.~Sonner, A bulk manifestation of Krylov complexity,
+\emph{JHEP} \textbf{2023}, 213. \href{https://arxiv.org/abs/2305.04355}{arXiv:2305.04355}.
+\bibitem{EJX} J.~Erdmenger, S.-K.~Jian and Z.-Y.~Xian, Universal chaotic dynamics from Krylov space, \emph{JHEP}
+\textbf{2023}, 176. \href{https://arxiv.org/abs/2303.12151}{arXiv:2303.12151}.
+\bibitem{BDM} P.~Basu, S.~Das and B.~Madlala, Analytic spread complexity from level statistics: from chaos to
+integrability, preprint (2026). \href{https://arxiv.org/abs/2608.07412}{arXiv:2608.07412}.
+\bibitem{LLJP} L.~Leviandier, M.~Lombardi, R.~Jost and J.~P.~Pique, Fourier transform: a tool to measure
+statistical level properties in very complex spectra, \emph{Phys. Rev. Lett.} \textbf{56} (1986), 2449--2452.
+\href{https://doi.org/10.1103/PhysRevLett.56.2449}{doi:10.1103/PhysRevLett.56.2449}.
+\bibitem{AGZ} G.~W.~Anderson, A.~Guionnet and O.~Zeitouni, \emph{An introduction to random matrices}, Cambridge
+University Press, 2010.
+\bibitem{APSSS} M.~Aizenman, R.~Peled, J.~Schenker, M.~Shamis and S.~Sodin, Matrix regularizing effects of Gaussian
+perturbations, \emph{Commun. Contemp. Math.} \textbf{19} (2017). \href{https://arxiv.org/abs/1509.01799}{arXiv:1509.01799}.
+\bibitem{Stein} E.~M.~Stein, \emph{Singular Integrals and Differentiability Properties of Functions},
+Princeton University Press, 1970.
+\bibitem{BEYY} P.~Bourgade, L.~Erd\H os, H.-T.~Yau and J.~Yin, Fixed energy universality for generalized Wigner
+matrices, \emph{Comm. Pure Appl. Math.} \textbf{69} (2016). \href{https://arxiv.org/abs/1407.5606}{arXiv:1407.5606}.
+\bibitem{Aggarwal} A.~Aggarwal, Bulk universality for generalized Wigner matrices with few moments.
+\href{https://arxiv.org/abs/1612.00421}{arXiv:1612.00421}.
+\bibitem{GNT} F.~Götze, A.~Naumov and A.~N.~Tikhomirov, Local semicircle law under moment conditions. Part I: the
+Stieltjes transform. \href{https://arxiv.org/abs/1510.07350}{arXiv:1510.07350}.
+\bibitem{CMS} C.~Cacciapuoti, A.~Maltsev and B.~Schlein, Bounds for the Stieltjes transform and the density of
+states of Wigner matrices, \emph{Probab. Theory Related Fields} \textbf{163} (2015). \href{https://arxiv.org/abs/1311.0326}{arXiv:1311.0326}.
+\bibitem{BY} Z.~D.~Bai and Y.~Q.~Yin, Necessary and sufficient conditions for almost sure convergence of the
+largest eigenvalue of a Wigner matrix, \emph{Ann. Probab.} \textbf{16} (1988) 1729--1741.
+\bibitem{Nandy} P.~Nandy, Analytic spread complexity in three-level systems and the spacing-ratio distribution, (2026).
+\href{https://arxiv.org/abs/2611.17417}{arXiv:2611.17417}.
+\bibitem{BY2} P.~Bourgade and H.-T.~Yau, The eigenvector moment flow and local quantum unique ergodicity,
+\emph{Comm. Math. Phys.} \textbf{350} (2017) 231--278. \href{https://arxiv.org/abs/1312.1301}{arXiv:1312.1301}.
+\bibitem{BEKYY} A.~Bloemendal, L.~Erd\H os, A.~Knowles, H.-T.~Yau and J.~Yin, Isotropic local laws for sample
+covariance and generalized Wigner matrices, \emph{Electron. J. Probab.} \textbf{19} (2014), no.~33.
+\href{https://arxiv.org/abs/1308.5729}{arXiv:1308.5729}.
+\bibitem{BMoP} P.~Bourgade, K.~Mody and M.~Pain, Optimal local law and central limit theorem for
+$\beta$-ensembles, \emph{Comm. Math. Phys.} (2022). \href{https://arxiv.org/abs/2103.06841}{arXiv:2103.06841}.
+\bibitem{BG} G.~Borot and A.~Guionnet, Asymptotic expansion of $\beta$ matrix models in the one-cut regime,
+\emph{Comm. Math. Phys.} \textbf{317} (2013), 447--483. \href{https://arxiv.org/abs/1107.1167}{arXiv:1107.1167}.
+\bibitem{EY} L.~Erd\H os and H.-T.~Yau, Gap universality of generalized Wigner and $\beta$-ensembles,
+\emph{J. Eur. Math. Soc.} \textbf{17} (2015), 1927--2036. \href{https://arxiv.org/abs/1211.3786}{arXiv:1211.3786}.
+\bibitem{DE} I.~Dumitriu and A.~Edelman, Matrix models for beta ensembles, \emph{J. Math. Phys.} \textbf{43}
+(2002), 5830--5847. \href{https://arxiv.org/abs/math-ph/0206043}{arXiv:math-ph/0206043}.
+\bibitem{MS} J.~Maldacena and D.~Stanford, Remarks on the Sachdev--Ye--Kitaev model, \emph{Phys. Rev. D}
+\textbf{94} (2016), 106002. \href{https://arxiv.org/abs/1604.07818}{arXiv:1604.07818}.
+\bibitem{GV} A.~M.~Garc\'ia-Garc\'ia and J.~J.~M.~Verbaarschot, Spectral and thermodynamic properties of the
+Sachdev--Ye--Kitaev model, \emph{Phys. Rev. D} \textbf{94} (2016), 126010.
+\href{https://arxiv.org/abs/1610.03816}{arXiv:1610.03816}.
+\bibitem{HLY} J.~Huang, B.~Landon and H.-T.~Yau, Bulk universality of sparse random matrices, \emph{J. Math. Phys.} \textbf{56} (2015), 123301.
+arXiv:1504.05170.
+\bibitem{EKYY} L.~Erd\H{o}s, A.~Knowles, H.-T.~Yau and J.~Yin, Spectral statistics of Erd\H{o}s-R\'enyi graphs I: local
+semicircle law, \emph{Ann. Probab.} \textbf{41} (2013), 2279--2375. arXiv:1103.1919.
+\bibitem{YY} H.-T.~Yau and J.~Yin, Delocalization of one-dimensional random band matrices, arXiv:2501.01718.
+\bibitem{PSSS} R.~Peled, J.~Schenker, M.~Shamis and S.~Sodin, On the Wegner orbital model, \emph{Int. Math. Res. Not.} \textbf{2019}, 1030--1058. arXiv:1608.02922.
+\bibitem{SRW} G.~F.~Scialchi, A.~J.~Roncaglia and D.~A.~Wisniacki, Integrability to chaos transition through Krylov
+approach for state evolution, \emph{Phys. Rev. E} \textbf{109} (2024), 054209. arXiv:2309.13427.
+\bibitem{BN} B.~Bhattacharjee and P.~Nandy, Krylov fractality and complexity in generic random matrix ensembles,
+\emph{Phys. Rev. B} \textbf{111} (2025), L060202. arXiv:2407.07399.
+\bibitem{Graf92} H.-D. Gr\"af, H. L. Harney, H. Lengeler, C. H. Lewenkopf, C. Rangacharyulu, A. Richter, P. Schardt and
+H. A. Weidenm\"uller, Distribution of eigenmodes in a superconducting stadium billiard with chaotic dynamics,
+\emph{Phys. Rev. Lett.} \textbf{69} (1992), 1296--1299.
+\bibitem{SAOO95} P. So, S. M. Anlage, E. Ott and R. N. Oerter, Wave chaos experiments with and without time reversal
+symmetry: GUE and GOE statistics, \emph{Phys. Rev. Lett.} \textbf{74} (1995), 2662--2665.
+\bibitem{RAJ16} A. Rehemanjiang, M. Allgaier, C. H. Joyner, S. M\"uller, M. Sieber, U. Kuhl and H.-J. St\"ockmann,
+Microwave realization of the Gaussian symplectic ensemble, \emph{Phys. Rev. Lett.} \textbf{117} (2016), 064101.
+\bibitem{BP06} O. Bohigas and M. P. Pato, Randomly incomplete spectra and intermediate statistics,
+\emph{Phys. Rev. E} \textbf{74} (2006), 036212. arXiv:cond-mat/0608165.
+\bibitem{EHJP} J. Erdmenger, K.-B. Huh, H.-S. Jeong and J. F. Pedraza, Unfolded Krylov complexity: universal chaotic
+dynamics without false positives, \emph{Phys. Rev. D} \textbf{114} (2026), 086021. \href{https://arxiv.org/abs/2609.02228}{arXiv:2609.02228}.
+\bibitem{HPB} R. U. Haq, A. Pandey and O. Bohigas, Fluctuation properties of nuclear energy levels: do theory and
+experiment agree?, \emph{Phys. Rev. Lett.} \textbf{48} (1982), 1086--1089.
+\bibitem{ENDF} D.~A. Brown, M.~B. Chadwick, R. Capote, A.~C. Kahler, A. Trkov, M.~W. Herman, A.~A. Sonzogni, Y. Danon, A.~D. Carlson, M. Dunn, D.~L. Smith, G.~M. Hale, G. Arbanas, R. Arcilla, C.~R. Bates, B. Beck, B. Becker, F. Brown, R.~J. Casperson, J. Conlin, D.~E. Cullen, M.~A. Descalle, R. Firestone, T. Gaines, K.~H. Guber, A.~I. Hawari, J. Holmes, T.~D. Johnson, T. Kawano, B.~C. Kiedrowski, A.~J. Koning, S. Kopecky, L. Leal, J.~P. Lestone, C. Lubitz, J.~I. Márquez Damián, C.~M. Mattoon, E.~A. McCutchan, S. Mughabghab, P. Navratil, D. Neudecker, G.~P.~A. Nobre, G. Noguere, M. Paris, M.~T. Pigni, A.~J. Plompen, B. Pritychenko, V.~G. Pronyaev, D. Roubtsov, D. Rochman, P. Romano, P. Schillebeeckx, S. Simakov, M. Sin, I. Sirakov, B. Sleaford, V. Sobes, E.~S. Soukhovitskii, I. Stetcu, P. Talou, I. Thompson, S. van der Marck, L. Welser-Sherrill, D. Wiarda, M. White, J.~L. Wormald, R.~Q. Wright, M. Zerkle, G. Žerovnik and Y. Zhu, ENDF/B-VIII.0: the 8th major release of the nuclear reaction data library with
+CIELO-project cross sections, new standards and thermal scattering data, \emph{Nuclear Data Sheets} \textbf{148}
+(2018), 1--142.
+\bibitem{ABGR} Y. Y. Atas, E. Bogomolny, O. Giraud and G. Roux, Distribution of the ratio of consecutive level
+spacings in random matrix ensembles, \emph{Phys. Rev. Lett.} \textbf{110} (2013), 084101.
+\bibitem{Guar} I. Guarneri, Spectral properties of quantum diffusion on discrete lattices, \emph{Europhys. Lett.}
+\textbf{10} (1989), 95--100.
+\bibitem{Comb} J.-M. Combes, Connections between quantum dynamics and spectral properties of time-evolution
+operators, in \emph{Differential Equations with Applications to Mathematical Physics}, Academic Press, 1993, 59--68.
+\bibitem{Last} Y. Last, Quantum dynamics and decompositions of singular continuous spectra, \emph{J. Funct. Anal.}
+\textbf{142} (1996), 406--445.
+\bibitem{Ber} F. A. Berezin, Covariant and contravariant symbols of operators, \emph{Math. USSR-Izv.} \textbf{6}
+(1972), 1117--1151.
+\bibitem{LY} P. Li and S.-T. Yau, On the Schr\"odinger equation and the eigenvalue problem, \emph{Comm. Math. Phys.}
+\textbf{88} (1983), 309--318.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan, Hilbert's inequality, \emph{J. London Math. Soc.} (2) \textbf{8}
+(1974), 73--82.
+\bibitem{Str} R. S. Strichartz, Fourier asymptotics of fractal measures, \emph{J. Funct. Anal.} \textbf{89} (1990),
+154--187.
+\bibitem{SF} A. J. Short and T. C. Farrelly, Quantum equilibration in finite time, \emph{New J. Phys.} \textbf{14}
+(2012), 013063.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\appendix
+\section{Table of notation}
+{\small\renewcommand{\arraystretch}{1.25}\linespread{1.18}\selectfont
+\begin{longtable}{p{0.14\linewidth}p{0.53\linewidth}p{0.15\linewidth}p{0.06\linewidth}}
+symbol & meaning & section & page\\ \hline
+\endhead
+$H$, $\psi$ & Hamiltonian, start state & \S\ref{sec:theorem} & \pageref{nt:setup}\\
+$E_a$, $c_a$, $e_a$ & levels seen by $\psi$, its weight and unit vector on each; $d$ their number & \S\ref{sec:theorem} & \pageref{nt:setup}\\
+$\psi_n$, $b_n$ & Krylov basis and off-diagonal entries of $H$ in it & \S\ref{sec:theorem} & \pageref{nt:setup}\\
+$\mathcal N$, $K$ & position on the chain, Krylov complexity & \S\ref{sec:theorem} & \pageref{nt:setup}\\
+$n_{ab}$, $\bar K$ & $\langle e_a,\mathcal Ne_b\rangle$, long time average of $K$ & \S\ref{sec:theorem} & \pageref{nt:setup}\\
+$P_\lambda$, $A(\lambda)$ & $\lambda^2/(\lambda^2+\omega^2)$, the weighted area & \S\ref{sec:theorem} & \pageref{nt:setup}\\
+$\chi$, $\gamma$ & the cut-off; $(20/7)^{1/4}$ & \S\ref{sec:theorem} & \pageref{nt:chi}\\
+$N$, $R$ & large parameter $\ge d$; weight of the close pairs & \S\ref{sec:theorem} & \pageref{nt:N}\\
+$h$, $\ell$, $\delta$, $\kappa$ & bound on $b_n$; $\ell=\lambda N$; half width of the near region in units $1/N$; $\bar K\ge\kappa N$ & \S\ref{sec:theorem} & \pageref{nt:N}\\
+$\eps$, $s$ & height and time of the peak in \cref{thm:main} & \S\ref{sec:theorem} & \pageref{nt:N}\\
+$\alpha$, $C$, $C_0$, $M$ & constants and the cumulative count in the condition of repulsion & \S\ref{sec:ensembles} & \pageref{nt:alpha}\\
+$\beta$, $V$, $L$, $m$, $X$ & the $\beta$-ensemble, its potential, the bounds on it, the largest $|x_i|$ & \S\ref{sec:repulsion} & \pageref{nt:V}\\
+$A$, $\sigma$, $G$, $S$, $F_i$, $y_i$ & the Hamiltonian, the noise and the sums in \cref{lem:noise} & \S\ref{sec:noise} & \pageref{nt:noise}\\
+$\rho$, $H_\delta$, $n_i$, $Q$ & the smoothed points, their truncated Hilbert transform, local counts and the weighted close pairs & \S\ref{sec:noise} & \pageref{nt:hilbert}, \pageref{nt:real} \\
+$C_W$ & the constant in the count of nearby pairs & \S\ref{sec:ensembles} & \pageref{nt:wegner} \\
+$s_N$, $m_V$, $\eta_0$, $n_o$ & transforms of the levels and of their limit, the range of the local law, the number of levels outside the support & \S\ref{sec:ensembles} & \pageref{nt:allbeta} \\
+$r$, $w$, $f$, $T$ & exponent and functions in the integration by parts & \S\ref{sec:repulsion} & \pageref{nt:V}\\
+$\beta_T$, $Z$ & inverse temperature, partition sum & \S\ref{sec:ensembles} & \pageref{nt:tfd}\\
+$x_i$ & levels of the random ensemble, in any order & \S\ref{sec:repulsion}\quad \ref{sec:noise}\quad \ref{sec:wigner} & \pageref{nt:V} \\
+$M_{ab}$, $w_a$ & $\langle e_a,[H,\Nn]e_b\rangle$; weight of $e_a$ on the first $L$ sites & \S\ref{sec:theorem} & \pageref{nt:Mab} \\
+$X_N$, $H_N$ & Wigner matrix and its normalisation in \cref{thm:wigner} & \S\ref{sec:wigner} & \pageref{nt:wigner} \\
+$\Gc_N$, $M_N$, $R_E$ & events of probability near one; weighted count of close pairs on them; limit two point density at energy $E$ & \S\ref{sec:wigner} & \pageref{nt:weak} \\
+$P_a$, $m_a$, $d_a$, $\Phi$ & spectral projection and rank of the level $E_a$, number of levels close to it; the entry of the resolvent at $e_1$ & \S\ref{sec:wigner}\quad \ref{sec:basis} & \pageref{nt:basis} \\
+$u_i$, $w_i$, $I$ & eigenvectors in the order of the levels, the weight of the start vector on each, the indices left out by the moment theorem & \S\ref{sec:anyvector} & \pageref{nt:anyvector} \\
+$g$, $P_N$, $w_j$ & the window function, the close pairs in the window, the weights of the state & \S\ref{sec:window} & \pageref{nt:window} \\
+$\mathsf A_N$, $\mathsf p$, $\mathsf q$, $B$, $f$, $W_N$ & the sparse graph, its edge probability and sparsity, the decomposition of its matrix, the smoothed pair count & \S\ref{sec:window} & \pageref{nt:sparse} \\
+$W$, $L$ & the block length and the number of blocks of a band matrix & \S\ref{sec:window} & \pageref{nt:band} \\
+$y_k$, $z_i$, $v_i$, $V$, $r$, $\varphi$, $c_1$, $\rho_0$ & the false lines, the points and weights of a measured list and their sum, the frequency error, the share of false lines, two constants & \S\ref{sec:measured} & \pageref{nt:defects} \\
+$\Gamma_a$ & the neutron width of the resonance at energy $E_a$ & \S\ref{sec:nuclear} & \pageref{nt:nuclear} \\
+$f_k$, $\Nn_f$, $\mu$, $w$, $w^*$, $\Omega$ & a basis of the cyclic space and its position operator; the spectral measure, its density, the decreasing rearrangement and its tail & \S\ref{sec:growth} & \pageref{nt:growth} \\
+$\rho_T$, $\zeta_j$, $J$, $\eta_j$, $\nu_L$ & the averaged state, its eigenvalues and the objects which bound their sums & \S\ref{sec:growth} & \pageref{nt:averaged} \\
+$c_{\max}$, $d_{\min}$, $q$, $\Pi_\lambda$, $T_\lambda$, $\Theta$ & largest weight, smallest gap, bound on the averaged state, mean return probability, random time, weight on the first sites & \S\ref{sec:growth} & \pageref{nt:sieve} \\
+\end{longtable}
+}

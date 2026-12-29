@@ -1,0 +1,27 @@
+unfold n-068_Er_166 linear 0.141 none 0.142
+widths n-068_Er_166 peak 0.096 N*sum w^2 2.21
+unfold n-068_Er_168 linear 0.107 none 0.107
+widths n-068_Er_168 peak 0.103 N*sum w^2 2.03
+unfold n-074_W_182 linear 0.053 none 0.053
+unfold n-074_W_184 linear 0.143 none 0.143
+unfold n-074_W_186 linear 0.070 none 0.070
+unfold n-090_Th_232 linear 0.133 none 0.133
+widths n-090_Th_232 peak 0.116 N*sum w^2 3.18
+unfold n-092_U_238 linear 0.185 none 0.185
+widths n-092_U_238 peak 0.075 N*sum w^2 2.85
+goe 25 peak mean 0.139  5-95% [0.083, 0.226]
+poisson 25 peak mean 0.046  5-95% [0.002, 0.111]
+goe 50 peak mean 0.143  5-95% [0.078, 0.203]
+poisson 50 peak mean 0.054  5-95% [0.003, 0.123]
+goe 75 peak mean 0.146  5-95% [0.084, 0.211]
+poisson 75 peak mean 0.055  5-95% [0.004, 0.121]
+goe 100 peak mean 0.142  5-95% [0.075, 0.212]
+poisson 100 peak mean 0.053  5-95% [0.004, 0.116]
+goe 125 peak mean 0.142  5-95% [0.073, 0.227]
+poisson 125 peak mean 0.056  5-95% [0.004, 0.120]
+goe 150 peak mean 0.145  5-95% [0.073, 0.229]
+poisson 150 peak mean 0.054  5-95% [-0.002, 0.120]
+goe 175 peak mean 0.143  5-95% [0.073, 0.223]
+poisson 175 peak mean 0.052  5-95% [-0.010, 0.117]
+goe 200 peak mean 0.144  5-95% [0.075, 0.221]
+poisson 200 peak mean 0.053  5-95% [-0.008, 0.120]

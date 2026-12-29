@@ -1,0 +1,4 @@
+f15 double well beta=1 N=100 samples=30 acceptance 0.33: peak tau=1.369 K/N=0.5636 excess=0.139 mean/N=0.4950
+f15 double well beta=2 N=100 samples=30 acceptance 0.22: peak tau=1.350 K/N=0.5961 excess=0.204 mean/N=0.4950
+f15 double well beta=4 N=100 samples=30 acceptance 0.15: peak tau=1.413 K/N=0.6408 excess=0.294 mean/N=0.4950
+done

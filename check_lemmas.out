@@ -1,0 +1,6 @@
+lem:far     largest (far part)/(bound) over 60 chains, 20 (lambda, Delta): 0.0657
+lem:spread  smallest average/(lower bound): 4.102
+fig far_bound: h=1.005, bound/true at delta=1: 77, at delta=10: 19
+thm:main    N=300 sample: h=1.005 kappa=0.4983; largest l=2.371e-02 (delta=5.25) gives eps=2.440e-04, s=3.509e+02; observed excess 0.2292 at tau=0.725
+thm:main    with delta=l^(1/6) the condition first holds below l=1.5e-05
+done

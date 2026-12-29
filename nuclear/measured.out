@@ -1,0 +1,49 @@
+first100 n-068_Er_166 r=0.535 peak=0.142 Emax=4110.9
+first100 n-068_Er_168 r=0.535 peak=0.144 Emax=14605
+first100 n-074_W_182 r=0.464 peak=0.057 Emax=4214.1
+first100 n-074_W_184 r=0.530 peak=0.148 Emax=7209.24
+first100 n-074_W_186 r=0.459 peak=0.070 Emax=7847.68
+first100 n-090_Th_232 r=0.503 peak=0.132 Emax=1707.48
+first100 n-092_U_238 r=0.526 peak=0.181 Emax=2153.07
+goe 20 peak mean 0.141  5-95% [0.105, 0.177]
+goe10 20 peak mean 0.146  5-95% [0.094, 0.190]
+poisson 20 peak mean 0.025  5-95% [-0.017, 0.069]
+goe 40 peak mean 0.145  5-95% [0.087, 0.200]
+goe10 40 peak mean 0.146  5-95% [0.095, 0.198]
+poisson 40 peak mean 0.025  5-95% [-0.017, 0.069]
+goe 60 peak mean 0.143  5-95% [0.087, 0.194]
+goe10 60 peak mean 0.142  5-95% [0.093, 0.196]
+poisson 60 peak mean 0.029  5-95% [-0.015, 0.075]
+goe 80 peak mean 0.145  5-95% [0.091, 0.200]
+goe10 80 peak mean 0.142  5-95% [0.093, 0.195]
+poisson 80 peak mean 0.028  5-95% [-0.015, 0.070]
+goe 100 peak mean 0.145  5-95% [0.092, 0.194]
+goe10 100 peak mean 0.140  5-95% [0.090, 0.190]
+poisson 100 peak mean 0.029  5-95% [-0.015, 0.070]
+goe 120 peak mean 0.146  5-95% [0.094, 0.196]
+goe10 120 peak mean 0.139  5-95% [0.086, 0.191]
+poisson 120 peak mean 0.028  5-95% [-0.015, 0.068]
+goe 140 peak mean 0.148  5-95% [0.099, 0.206]
+goe10 140 peak mean 0.139  5-95% [0.084, 0.191]
+poisson 140 peak mean 0.027  5-95% [-0.015, 0.068]
+goe 160 peak mean 0.149  5-95% [0.099, 0.199]
+goe10 160 peak mean 0.139  5-95% [0.084, 0.191]
+poisson 160 peak mean 0.028  5-95% [-0.015, 0.068]
+goe 180 peak mean 0.149  5-95% [0.104, 0.196]
+goe10 180 peak mean 0.140  5-95% [0.084, 0.192]
+poisson 180 peak mean 0.027  5-95% [-0.015, 0.068]
+goe 200 peak mean 0.148  5-95% [0.101, 0.198]
+goe10 200 peak mean 0.139  5-95% [0.083, 0.195]
+poisson 200 peak mean 0.026  5-95% [-0.015, 0.068]
+whole n-062_Sm_152 87 r=0.494 peak=0.132
+whole n-064_Gd_156 67 r=0.498 peak=0.111
+whole n-064_Gd_158 77 r=0.499 peak=0.147
+whole n-066_Dy_164 41 r=0.437 peak=0.047
+whole n-068_Er_166 115 r=0.545 peak=0.145
+whole n-068_Er_168 101 r=0.534 peak=0.145
+whole n-070_Yb_172 46 r=0.516 peak=0.126
+whole n-074_W_182 254 r=0.462 peak=0.055
+whole n-074_W_184 139 r=0.492 peak=0.085
+whole n-074_W_186 121 r=0.448 peak=0.078
+whole n-090_Th_232 242 r=0.543 peak=0.157
+whole n-092_U_238 895 r=0.521 peak=0.137

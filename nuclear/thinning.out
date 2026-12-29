@@ -1,0 +1,5 @@
+keep 1.0  mean ratio 0.528  share at or below 0.464: 0.013
+keep 0.9  mean ratio 0.517  share at or below 0.464: 0.037
+keep 0.8  mean ratio 0.510  share at or below 0.464: 0.100
+keep 0.7  mean ratio 0.499  share at or below 0.464: 0.138
+keep 0.6  mean ratio 0.483  share at or below 0.464: 0.287

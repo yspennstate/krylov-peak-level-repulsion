@@ -1,0 +1,886 @@
+\section{Random Hamiltonians}\label{sec:ensembles}
+
+In this section we first give a condition on a random spectrum which implies the peak, and then verify it for the
+classical ensembles of random matrices and many others.
+
+\subsection{A general statement}
+
+\begin{theorem}\label{thm:random}
+Let $(H_N,\psi_N)$, $N\to\infty$, be random, with $d\le N$. \phantomsection\label{nt:alpha}Suppose that there are
+constants $h,C_0,C$ and $\alpha>0$ such that with probability tending to $1$ one has $\|H_N\|\le h$ and
+$\sum_ac_a^4\le C_0/N$, and such that for all $s\le1$
+\begin{equation}\label{eq:rep}
+\E\Big[\sum_{a\ne b,\ N|E_a-E_b|<s}c_ac_b\,;\ \|H_N\|\le h\Big]\le C\,s^{1+\alpha}.
+\end{equation}
+Then for every $\eta>0$ there are $\eps>0$ and $s_0<\infty$ such that for all large $N$
+\[
+\PP\Big(\max_{t\le s_0N}K_N(t)\ge(1+\eps)\,\Kb_N\Big)\ge1-\eta .
+\]
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:spread} there is $\kappa>0$ with $\Kb_N\ge\kappa N$ on the good event. Take $\delta=\ell^{1/6}$ and
+$2\delta\le1$. Let $M(s)$ be the left side of \eqref{eq:rep} and $f(s)=\ell^2/(\ell^2+s^2)$. Then
+\[
+\E\big[R(\ell,\delta);\ \|H_N\|\le h\big]=\int_0^{2\delta}f\,dM
+\le f(2\delta)M(2\delta)+\int_0^{2\delta}|f'(s)|\,M(s)\,ds .
+\]
+The first term is at most a multiple of $\ell^2\delta^{\alpha-1}$. Putting $s=\ell u$, the second is at most
+$2C\ell^{1+\alpha}\int_0^{2\delta/\ell}u^{2+\alpha}(1+u^2)^{-2}du$, which is $O(\ell^{1+\alpha})$ for $\alpha<1$,
+$O(\ell^2\log(1/\ell))$ for $\alpha=1$ and $O(\ell^2\delta^{\alpha-1})$ for $\alpha>1$. All of this is $o(\ell)$,
+uniformly in $N$. So by Markov's inequality $\PP(R>\ell\kappa^2/48h)\to0$ as $\ell\to0$, uniformly in $N$. The other
+term in \eqref{eq:cond} is $2\gamma h\ell^{3/2}$. Choose $\ell$ so small that \cref{thm:main} applies with probability
+at least $1-\eta$.
+\end{proof}
+
+\subsection{Repulsion of eigenvalues}\label{sec:repulsion}
+
+\phantomsection\label{nt:V}Let $\beta\ge1$ and let $x_1,\dots,x_N$ have the density proportional to
+\begin{equation}\label{eq:density}
+\prod_{i<j}|x_i-x_j|^\beta\,\exp\Big(-\frac{\beta N}2\sum_iV(x_i)\Big).
+\end{equation}
+We assume that $V$ is twice continuously differentiable, that $V(x)\ge x^2/L-L$ and $|V''(x)|\le L(1+|x|)^m$ for
+some constants $L$ and $m$, and that with $X=\max_i|x_i|$ the moments $\E(1+X)^m$ are bounded uniformly in $N$ and
+$\PP(X>h)\to0$ for some $h$. The last two properties are known for the largest eigenvalue under general conditions on
+$V$ \cite{AGZ,BG}, and $V(x)=x^2/2$ and every uniformly convex $V$ satisfy them. Double wells such as
+$V(x)=x^4/4-3x^2/2$, for which the spectrum splits into two intervals, are allowed.
+
+Repulsion of neighbouring eigenvalues of such ensembles has been studied in the proofs of universality
+\cite{EY}. We need less than what is proved there about one gap, and something different: a count of close pairs over
+the whole spectrum with a constant independent of $N$. It comes from one integration by parts.
+
+\begin{lemma}\label{lem:repulsion}
+Let $0<r<1$ and $\bar V=L\,\sup_N\E(1+X)^m$. For every $N$ and every $s\le1$,
+\[
+\frac1N\,\E\,\#\{(i,j):i\ne j,\ N|x_i-x_j|<s\}\le\frac{\beta\,\bar V}{4(\beta-r)}\,s^{1+r}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $w(d)=d^{-r}$ for $0<d\le1/N$ and $w(d)=N^{r-1}/d$ for $d\ge1/N$, and $f(x)={\rm sgn}(x)\,w(|x|)$. Let $\mu$ be
+the density \eqref{eq:density}, $F_i=\sum_{j\ne i}f(x_i-x_j)$ and $d_{ij}=|x_i-x_j|$. Since $\beta\ge1>r$, the
+function $F_i\mu$ is continuous in $x_i$, vanishes where two points meet and at infinity, and its derivative is
+integrable. So $\sum_i\int\partial_i(F_i\mu)=0$, that is
+\[
+\E\sum_i\partial_iF_i=\E\sum_iF_i\Big(\frac{\beta N}2V'(x_i)-\beta\sum_{k\ne i}\frac1{x_i-x_k}\Big).
+\]
+The left side is $\E\sum_{i\ne j}w'(d_{ij})$. On the right, the terms with $V'$ are
+$\frac{\beta N}2\E\sum_{i<j}\big(V'(x_i)-V'(x_j)\big)f(x_i-x_j)$, and the terms with $k=j$ in the double sum are
+$-\beta\,\E\sum_{i\ne j}w(d_{ij})/d_{ij}$. The remaining terms involve three different points. Collect the six of them
+which belong to three points at successive distances $p$ and $q$: their sum is
+\begin{equation}\label{eq:three}
+T(p,q)=\frac{(p+q)^2w(p+q)-p^2w(p)-q^2w(q)}{p\,q\,(p+q)} .
+\end{equation}
+The function $\varphi(d)=d^2w(d)$ is $d^{2-r}$ up to $1/N$ and linear, $N^{r-1}d$, afterwards. It is superadditive,
+$\varphi(p+q)\ge\varphi(p)+\varphi(q)$: for $p+q\le1/N$ because it is convex there and vanishes at $0$, and for
+$p+q>1/N$ because $\varphi(p+q)=N^{r-1}(p+q)$ while $\varphi(d)\le N^{r-1}d$ for every $d$. Hence $T\ge0$ (\cref{fig:phi}), and
+\[
+\E\sum_{i\ne j}\Big(\beta\,\frac{w(d_{ij})}{d_{ij}}+w'(d_{ij})\Big)+\beta\,\E\sum_{\rm triples}T
+=\frac{\beta N}2\,\E\sum_{i<j}\big(V'(x_i)-V'(x_j)\big)f(x_i-x_j).
+\]
+In the first sum the term is $(\beta-r)\,d_{ij}^{-1-r}$ if $d_{ij}<1/N$ and $(\beta-1)N^{r-1}d_{ij}^{-2}\ge0$
+otherwise. On the right, $\big(V'(x_i)-V'(x_j)\big){\rm sgn}(x_i-x_j)\le L(1+X)^md_{ij}$ and $d\,w(d)\le N^{r-1}$.
+Therefore
+\[
+(\beta-r)\,\E\sum_{i\ne j,\ d_{ij}<1/N}d_{ij}^{-1-r}\le\frac{\beta N}2\cdot\frac{N^2}2\,\bar V N^{r-1}
+=\frac{\beta\bar V}4N^{2+r}.
+\]
+Each pair with $d_{ij}<s/N$ contributes at least $(N/s)^{1+r}$ to the sum on the left.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\draw[->] (0,0) -- (8.6,0) node[right] {$d$, in units of $1/N$};
+\draw[->] (0,0) -- (0,3.8) node[above] {$\varphi(d)$};
+\draw[dashed,gray] (0,0) -- (7.6,3.8);
+\draw[very thick,blue] plot[domain=0:1,samples=60] ({4*\x},{2*pow(\x,1.5)});
+\draw[very thick,blue] (4,2) -- (7.4,3.7);
+\foreach \x/\y/\n in {2.4/0.93/p, 4/2/q, 6.4/3.2/{p+q}} {\fill (\x,\y) circle (1.6pt); \draw[dotted] (\x,\y) -- (\x,0) node[below] {$\n$};}
+\draw[line width=4pt,orange!80] (6.62,0) -- (6.62,2);
+\draw[line width=4pt,orange!45] (6.62,2) -- (6.62,2.93);
+\node[right,font=\footnotesize] at (6.75,1.0) {$\varphi(q)$};
+\node[right,font=\footnotesize] at (6.75,2.45) {$\varphi(p)$};
+\node[font=\footnotesize] at (3.0,3.45) {$\varphi(p+q)$ lies above their sum};
+\draw[->,shorten >=3pt] (4.8,3.4) -- (6.4,3.2);
+\draw[dotted] (4,0) -- (4,-0.05);
+\end{tikzpicture}
+\caption{Why the three point terms have a sign. The function $\varphi(d)=d^2w(d)$, drawn for $r=1/2$, has $\varphi(d)/d$ nondecreasing, so $\varphi(p+q)\ge\varphi(p)+\varphi(q)$, which is $T(p,q)\ge0$.}\label{fig:phi}
+\end{figure}
+
+
+For $\beta>1$ one may take $w(d)=1/d$ for all $d$. Then $T=0$, and the same computation gives the identity
+$(\beta-1)\,\E\sum_{i\ne j}d_{ij}^{-2}=\frac{\beta N}2\E\sum_{i<j}\frac{V'(x_i)-V'(x_j)}{x_i-x_j}$; for $V=x^2/2$ the
+right side is $\beta N^2(N-1)/4$.
+
+\phantomsection\label{nt:wegner}For $\beta<1$ the pairs at distance above $1/N$ enter with the wrong sign. An
+estimate which looks only at distances of at least the mean spacing is enough to control them.
+
+\begin{lemma}\label{lem:small}
+Let $0<\beta<1$, let $V$ be as above, and suppose that there is a constant $C_W$ such that for all $N$ and all
+$\ell\ge1/N$
+\begin{equation}\label{eq:wegner}
+\E\,\#\{(i,j):i\ne j,\ |x_i-x_j|\le\ell\}\le C_WN^2\ell .
+\end{equation}
+Then for $0<r<\beta$, every $N$ and every $s\le1$,
+\[
+\frac1N\,\E\,\#\{(i,j):i\ne j,\ N|x_i-x_j|<s\}\le\frac{\beta\bar V/4+4(1-\beta)C_W}{\beta-r}\,s^{1+r}.
+\]
+\end{lemma}
+
+\begin{proof}
+Take the weight of \cref{lem:repulsion} with this $r$. As $r<\beta$, the function $F_i\mu$ still vanishes where two points
+meet and every term of the identity is integrable, and $T\ge0$ does not involve $\beta$. The only change is that in the
+first sum the pairs with $d_{ij}\ge1/N$ now contribute $(\beta-1)N^{r-1}d_{ij}^{-2}$, which is negative. By
+\eqref{eq:wegner} the pairs with $2^k/N\le d_{ij}<2^{k+1}/N$ number on average at most $C_WN2^{k+1}$. So
+\[
+\E\sum_{d_{ij}\ge1/N}d_{ij}^{-2}\le\sum_{k\ge0}C_WN2^{k+1}\,\frac{N^2}{4^k}=4C_WN^3 ,
+\]
+and therefore $(\beta-r)\,\E\sum_{d_{ij}<1/N}d_{ij}^{-1-r}\le(\beta\bar V/4+4(1-\beta)C_W)N^{2+r}$. We conclude as before.
+\end{proof}
+
+So under \eqref{eq:wegner} the conclusion of \cref{cor:invariant} holds for every $\beta>0$, with $\alpha=r<\beta$. The
+condition asks that the density of pairs stay bounded at distances of the mean spacing and more. It says nothing about
+smaller distances, where the repulsion is. The average number of levels in an interval of length $\ell\ge1/N$ is known
+to be at most a constant times $N\ell$ \cite[Remark~3.2]{BMoP}; what is asked here is the same for pairs.
+
+For many potentials this estimate is known. Call $V$ \emph{one cut regular} if it satisfies the assumptions of Bourgade,
+Mody and Pain \cite{BMoP}: it is analytic, $V'$ grows in a controlled way, the limiting density of the levels is
+supported on one interval $[A,B]$ with square root behaviour at the two ends, and the effective potential is smallest only
+there. The Gaussian potential $x^2/2$ is one.
+
+\begin{corollary}\label{cor:allbeta}
+Let $V$ be one cut regular and satisfy the assumptions above. Then \eqref{eq:wegner} holds for every $\beta>0$, and so
+the conclusion of \cref{cor:invariant} holds for every $\beta>0$.
+\end{corollary}
+
+\begin{proof}
+\phantomsection\label{nt:allbeta}Put $s_N(z)=N^{-1}\sum_i(x_i-z)^{-1}$ and let $m_V$ be the same transform of the limiting
+density, which is bounded in the upper half plane. By Proposition~3.5 of \cite{BMoP} there are $\eta_0>0$ and $C$ with
+$\E|s_N(z)-m_V(z)|^2\le C(N\eta)^{-2}$ for all $z=E+i\eta$ with $E\in[A-\eta_0,B+\eta_0]$ and $0<\eta\le\eta_0$. By their
+Lemma~3.6, applied at both ends, the number $n_o$ of levels outside $[A,B]$ has a bounded second moment.
+
+Let $1/N\le\ell\le\eta_0/2$. The pairs with a level outside $[A,B]$ number at most $2Nn_o$, which on average is at most a
+constant times $N$, hence times $N^2\ell$. Cut $[A,B]$ into intervals of length $\ell$, and let $J$ be the interval with
+the centre $E$ of one of them and half length $\eta=3\ell/2$. Two levels of $[A,B]$ at distance at most $\ell$, the first
+in that interval, both lie in $J$. So the number of the remaining pairs is at most the sum of $(\#J)^2$, where $\#J$ counts
+the levels in $J$. Now $\#J\le2N\eta\,\Im s_N(E+i\eta)$, so that
+\[
+\E\,(\#J)^2\le8N^2\eta^2\big(|m_V|^2+\E|s_N-m_V|^2\big)\le C'N^2\ell^2 ,
+\]
+since $N\eta\ge1$. There are at most $(B-A)/\ell+1$ intervals. For $\ell>\eta_0/2$ there is nothing to prove, as there are
+at most $N^2$ pairs.
+\end{proof}
+
+So for the Gaussian ensembles the peak is there at every $\beta>0$, for the thermofield double and, in the tridiagonal
+model, for the first basis vector.
+
+\subsection{Invariant ensembles}
+
+\begin{corollary}\label{cor:invariant}
+Let the levels have the density \eqref{eq:density}, with $\beta\ge1$ and $V$ as above. The conclusion of
+\cref{thm:random} holds in the following cases.
+\begin{enumerate}
+\item \phantomsection\label{nt:tfd}The thermofield double at any inverse temperature $\beta_T\ge0$,
+$\psi=Z^{-1/2}\sum_je^{-\beta_TE_j/2}|j\rangle\otimes|j\rangle$, evolving under $H_N\otimes1$; here $|j\rangle$ are the
+eigenvectors and $Z=\sum_je^{-\beta_TE_j}$.
+\item The maximally entangled state, which is the case $\beta_T=0$.
+\item A start state whose weights $c_j^2$ are independent of the levels and have the Dirichlet distribution with all
+parameters $\beta/2$. This is what a fixed unit vector, real if $\beta=1$, gives for the matrix ensembles with density proportional to
+$\exp(-\frac{\beta N}2{\rm tr}\,V(H))$ which are invariant under the orthogonal ($\beta=1$), unitary ($\beta=2$) or
+symplectic ($\beta=4$) group, and what the first basis vector gives for the tridiagonal model of the Gaussian ensemble
+at any $\beta$ \cite{DE}.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+We check the hypotheses of \cref{thm:random} with $\alpha=r=\frac12$. In (1) the weights are
+$c_j^2=e^{-\beta_TE_j}/Z\le e^{2\beta_Th}/N$ when $\|H_N\|\le h$. So $\sum c_j^4\le e^{2\beta_Th}/N$ and
+$c_ac_b\le e^{2\beta_Th}/N$, and \eqref{eq:rep} follows from \cref{lem:repulsion}. In (3),
+$\E c_ac_b\le\E(c_a^2+c_b^2)/2=1/N$ independently of the levels, which with \cref{lem:repulsion} gives
+\eqref{eq:rep}; and by the law of large numbers $\sum c_a^4\le2(1+2/\beta)/N$ with probability tending to $1$.
+\end{proof}
+
+In particular the peak is there for the Gaussian orthogonal, unitary and symplectic ensembles. No local law, rigidity
+of eigenvalues or determinantal formula is used. For many-body models such as the Sachdev--Ye--Kitaev model \cite{MS}
+the repulsion of levels is seen numerically \cite{GV} but not proved. \Cref{thm:main} still applies to any given such
+Hamiltonian, since \eqref{eq:cond} is a condition on its spectrum which can be checked.
+
+\subsection{Any Hamiltonian with noise}\label{sec:noise}
+
+\phantomsection\label{nt:noise}Now let $\beta=2$ or $4$, let $A$ be any Hermitian matrix of size $N$ (quaternion self-dual
+for $\beta=4$), let $\sigma>0$, and let $G$ be from the Gaussian unitary or symplectic ensemble, with density
+proportional to $\exp(-\frac{\beta N}4{\rm tr}\,G^2)$, where for $\beta=4$ the trace counts each Kramers pair
+once. Aizenman, Peled, Schenker, Shamis and Sodin proved estimates of
+Wegner and Minami type for $A+\sigma G$ which are uniform in $A$ \cite{APSSS}. They give a number of close pairs which is
+linear in $s$, and \cref{thm:random} needs more. The integration by parts above gives it, and here the terms with three
+points cancel.
+
+\begin{lemma}\label{lem:noise}
+Let $x_1,\dots,x_N$ be the eigenvalues of $H=A+\sigma G$, those of a Kramers pair counted once, and
+$S=\sum_{i\ne j}(x_i-x_j)^{-2}$. Then
+\[
+\E\,S\le\frac{\beta^2N^2}{4\sigma^2(\beta-1)^2}\,\E\,{\rm tr}\,G^2\le\frac{\beta^2N^3}{4\sigma^2(\beta-1)^2} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $u_i$ be the eigenvectors. By Weyl's integration formula the density $\mu$ of the eigenvalues is a constant times
+$\prod_{i<j}|x_i-x_j|^\beta$ times the integral of $\exp(-\frac{\beta N}{4\sigma^2}{\rm tr}(U{\rm diag}(x)U^*-A)^2)$
+over the unitary or symplectic group. So $\mu>0$ where the points are distinct, and
+\[
+\partial_i\log\mu=\beta F_i-\frac{\beta N}{2\sigma^2}\,\E[y_i\,|\,x],\qquad F_i=\sum_{j\ne i}\frac1{x_i-x_j},\quad
+y_i=x_i-\langle u_i,Au_i\rangle .
+\]
+As $\beta\ge2$, the functions $F_i\mu$ vanish where two points meet and have integrable derivatives, and
+$\E\,S<\infty$. So $\sum_i\int\partial_i(F_i\mu)=0$. Here $\sum_i\partial_iF_i=-S$, and
+\begin{equation}\label{eq:square}
+\sum_iF_i^2=S+\sum_{i,j,k\ {\rm distinct}}\frac1{(x_i-x_j)(x_i-x_k)}=S ,
+\end{equation}
+because the three fractions belonging to three points add up to zero. Hence
+$(\beta-1)\,\E\,S=\frac{\beta N}{2\sigma^2}\E\sum_iF_iy_i$. Now $y_i=\sigma\,\langle u_i,Gu_i\rangle$, so that
+$\sum_iy_i^2\le\sigma^2\,{\rm tr}\,G^2$, and by the Cauchy--Schwarz inequality and \eqref{eq:square}
+\[
+(\beta-1)\,\E\,S\le\frac{\beta N}{2\sigma}\,(\E\,S)^{1/2}\,(\E\,{\rm tr}\,G^2)^{1/2} .
+\]
+Finally $\E\,{\rm tr}\,G^2=N-1+2/\beta\le N$.
+\end{proof}
+
+\subsubsection*{Real noise}
+
+For real noise, $\beta=1$, the sum $S$ has infinite expectation and the three point terms of the softened sum do not
+cancel. Let $A$ now be real symmetric and $G$ from the Gaussian orthogonal ensemble, with density proportional to
+$\exp(-\frac N4{\rm tr}\,G^2)$. We need one inequality about points on a line, which follows from the boundedness of
+the Hilbert transform.
+
+\begin{lemma}\label{lem:hilbert}
+There is a constant $C_H$ such that for all points $x_1,\dots,x_M\in\mathbb{R}$ and every $\delta>0$,
+\[
+\sum_i\Big(\sum_{j:\,|x_i-x_j|>\delta}\frac1{x_i-x_j}\Big)^2\le\frac{C_H}{\delta^2}\sum_in_i^2,\qquad
+n_i=\#\{j:|x_i-x_j|\le\delta\} .
+\]
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:hilbert}Put $\rho=\delta^{-1}\sum_j1_{B_j}$ with $B_j=[x_j-\delta/2,x_j+\delta/2]$, let
+$H_\delta\rho(x)=\int_{|x-y|>\delta}\rho(y)(x-y)^{-1}dy$ be the truncated Hilbert transform, and $M\rho$ the
+Hardy--Littlewood maximal function. Let $x\in B_i$ and $F=\sum_{|x_i-x_j|>\delta}(x_i-x_j)^{-1}$. For the $j$ with
+$|x_i-x_j|>3\delta$ the integral of $\delta^{-1}1_{B_j}(y)(x-y)^{-1}$ differs from $(x_i-x_j)^{-1}$ by at most a
+constant times $\delta/|x_i-x_j|^2$, and these errors add up to at most a constant times $M\rho(x)$. The terms with
+$|x_i-x_j|\le3\delta$, in either expression, are also bounded by a constant times $M\rho(x)$. So
+$|F|\le|H_\delta\rho(x)|+c\,M\rho(x)$ on $B_i$. Averaging the square over $B_i$ and adding,
+\[
+\sum_iF_i^2\le\int\rho\,\big(|H_\delta\rho|+c\,M\rho\big)^2\le\|\rho\|_3\,\big\||H_\delta\rho|+c\,M\rho\big\|_3^2
+\le C\,\|\rho\|_3^3 ,
+\]
+since $H_\delta$ and $M$ are bounded on $L^3$ uniformly in $\delta$ \cite{Stein}. Finally, if $n(x)$ is the number of
+points within $\delta/2$ of $x$, then
+$\|\rho\|_3^3=\delta^{-3}\int n^3\le\delta^{-3}\sum_i\int_{B_i}n^2\le\delta^{-2}\sum_in_i^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:real}
+Let $x_i$ be the eigenvalues of $H=A+\sigma G$ with real noise and $\|A\|\le h_0$, and let $0<r<1$. There is a
+constant $K$, depending only on $r$, $\sigma$ and $h_0$, such that for all $N$ and all $0<s\le1$
+\[
+\frac1N\,\E\,\#\{i\ne j:\;N|x_i-x_j|<s\}\le K\,s^{1+r} .
+\]
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:real}Let $\delta=1/N$, let $w$ be the weight in the proof of \cref{lem:repulsion} with the given $r$,
+$f(d)={\rm sign}(d)\,w(|d|)$ and $F_i=\sum_{j\ne i}f(x_i-x_j)$. The density of the levels is a constant times
+$\prod_{i<j}|x_i-x_j|$ times an integral over the orthogonal group, so that
+$\partial_i\log\mu=\sum_j(x_i-x_j)^{-1}-\frac N{2\sigma^2}\E[y_i\,|\,x]$ with $y_i$ as in \cref{lem:noise}. The integration
+by parts of \cref{lem:repulsion} applies word for word, with the same two and three point terms, and gives
+\[
+(1-r)\,\E\!\!\sum_{i\ne j,\,|x_i-x_j|<\delta}\!\!\frac1{|x_i-x_j|^{1+r}}
+\le\frac N{2\sigma^2}\,\E\sum_iF_iy_i
+\le\frac N{2\sigma}\,(N+1)^{1/2}\,\Big(\E\sum_iF_i^2\Big)^{1/2} .
+\]
+Write the sum on the left as $N^{1+r}Q$, so that $Q=\sum(N|x_i-x_j|)^{-1-r}$ over the same pairs, and let $n_i$ be as in
+\cref{lem:hilbert}. Split $F_i=F_i'+F_i''$ into the terms with $|x_i-x_j|\le\delta$ and the others. By
+\cref{lem:hilbert}, $\sum_iF_i''^2\le C_HN^{2r}\sum_in_i^2$. With $q=(1+r)/(1-r)$, so that $1/q+2r/(1+r)=1$, the Cauchy--Schwarz inequality and then H\"older's give
+\[
+\sum_iF_i'^2\le N^{2r}\sum_in_i\!\sum_{0<|x_i-x_j|\le\delta}\!(N|x_i-x_j|)^{-2r}
+\le N^{2r}\,Q^{2r/(1+r)}\,\Big(\sum_in_i^{q+1}\Big)^{1/q} .
+\]
+Theorem~2 of \cite{APSSS}, applied to $\sigma^{-1}H$, bounds the probability that an interval of length $\ell$ contains at
+least $k$ eigenvalues by $(C\ell N/\sigma)^k/k!$. So the number of eigenvalues in an interval of length $3/N$ has moments of
+every order bounded by constants depending only on $\sigma$. Let $m\ge q+1$ be an integer and cut $[-h,h]$,
+$h=h_0+3\sigma$, into intervals of length $1/N$. If $x_i$ lies in one of them, $n_i$ is at most the number $M$ of
+eigenvalues in it and in the intervals of length $1/N$ on either side, so the sum of $n_i^m$ over such $i$ is at most the sum of $M^{m+1}$ over the
+intervals. The event $\|H\|>h$ has exponentially small probability, and on it $\sum_in_i^m\le N^{m+1}$. Hence
+$\E\sum_in_i^{q+1}\le\E\sum_in_i^m\le C_3N$ with $C_3$ depending only on $r$, $\sigma$ and $h_0$, and the same holds for
+$\sum_in_i^2$.
+With $k_N=\E Q/N$ and H\"older's inequality for the expectation this gives
+$\E\sum_iF_i^2\le C'N^{1+2r}(1+k_N^{2r/(1+r)})$, and the first display becomes
+$k_N\le C''(1+k_N^{2r/(1+r)})^{1/2}$. Here $k_N$ is finite and $r/(1+r)<1$, so $k_N$ is bounded by a constant $K$. A
+pair with $N|x_i-x_j|<s$ adds at least $s^{-1-r}$ to $Q$.
+\end{proof}
+
+So real noise gives the same conclusion as unitary noise, with any $\alpha<1$ in \cref{eq:rep}. For the orthogonal ensemble itself the number of such pairs is of
+order $s^2$, so the exponent in \cref{lem:real} cannot exceed $2$.
+
+\begin{corollary}\label{cor:noise}
+Let $A_N$ be Hermitian matrices with $\|A_N\|\le h_0$, real symmetric if $\beta=1$ and quaternion self-dual if $\beta=4$, let $\sigma>0$ be fixed, $G_N$ from the Gaussian ensemble with $\beta=1,2$ or $4$, and $H_N=A_N+\sigma G_N$. The
+conclusion of \cref{thm:random} holds for the thermofield double at every $\beta_T\ge0$, in particular for the maximally
+entangled state. The numbers $\eps$ and $s_0$ depend on $h_0$, $\sigma$, $\beta_T$ and $\eta$, and not on the $A_N$.
+\end{corollary}
+
+\begin{proof}
+With probability tending to one $\|H_N\|\le h=h_0+3\sigma$, and then the weights are at most $e^{2\beta_Th}/N$. By
+\cref{lem:noise} the expected number of pairs with $N|x_i-x_j|<s$ is at most
+$(s/N)^2\,\E\,S\le\beta^2s^2N/4\sigma^2(\beta-1)^2$. So \eqref{eq:rep} holds with $\alpha=1$ for $\beta=2,4$. For $\beta=1$ it holds with $\alpha=1/2$ by \cref{lem:real}.
+\end{proof}
+
+So the thermofield double of every bounded Hamiltonian, integrable and highly degenerate ones included, shows the
+peak once a dense Gaussian perturbation of any fixed strength is added. The height guaranteed here goes to zero with
+$\sigma$, as it must.
+
+\subsection{Universality implies the peak}\label{sec:wigner}
+
+Balasubramanian, Caputa, Magan and Wu tie the peak to the level statistics of random matrices \cite{BCMW}. The tie can
+be proved. What the peak needs from a spectrum is that pairs of nearby levels are as rare as in random matrix theory, and
+a crude bound on the number of levels in a short interval. We first record that the condition \eqref{eq:rep} is only
+needed in the limit.
+
+\begin{lemma}\label{lem:weak}
+\phantomsection\label{nt:weak}The conclusion of \cref{thm:random} holds if there are constants $h$, $C$ and
+$0<\alpha\le1$, events $\mathcal F_N$ with $\PP(\mathcal F_N)\to1$ on which $\|H_N\|\le h$, and for every $\vartheta>0$ a
+constant $C_0$ and events $\Gc_N\subset\mathcal F_N$ with $\liminf\PP(\Gc_N)\ge1-\vartheta$ on which
+$\sum_ac_a^4\le C_0/N$, such that for every $s\in(0,1]$
+\[
+\limsup_{N\to\infty}M_N(s)\le Cs^{1+\alpha},\qquad M_N(s)=\E\Big[\sum_{a\ne b,\ N|E_a-E_b|<s}c_ac_b\,;\ \mathcal F_N\Big].
+\]
+\end{lemma}
+
+\begin{proof}
+Given $\eta>0$, take $C_0$ and $\Gc_N$ for $\vartheta=\eta/2$, and take $\delta=\ell^{1/6}$ as before, with $\ell$ so small that $4\delta\le1$. With $f(s)=\ell^2/(\ell^2+s^2)$,
+$\E[R(\ell,\delta);\Gc_N]\le\int_0^{2\delta}f\,dM_N\le f(2\delta)M_N(2\delta)+\int_0^{2\delta}|f'|M_N$. In the integral put
+$s=\ell u$, so that $|f'(s)|\,ds=2u\,du/(1+u^2)^2$, and let $K$ be the least integer with $2^K\ell\ge2\delta$. As $M_N$
+increases (\cref{fig:dyadic}) and the integral of $2u/(1+u^2)^2$ over $u>2^k$ is at most $4^{-k}$,
+\[
+\int_0^{2\delta}|f'|M_N\le M_N(\ell)+\sum_{0\le k<K}4^{-k}M_N(2^{k+1}\ell).
+\]
+For each $\ell$ this is a finite sum, and $2^K\ell<4\delta\le1$. So
+\[
+\limsup_{N\to\infty}\E[R;\Gc_N]\le C\ell^2(2\delta)^{\alpha-1}+C\ell^{1+\alpha}+4CK\ell^{1+\alpha}=o(\ell).
+\]
+By Markov's inequality the probability that $\Gc_N$ holds and $R>\ell\kappa^2/48h$, where $\kappa$ belongs to $C_0$ as in
+\cref{lem:spread}, is small for small $\ell$ and large $N$. We conclude as in the proof of \cref{thm:random}.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\draw[->] (-3.4,0) -- (8.6,0) node[right] {$s$};
+\draw[->] (-3.4,0) -- (-3.4,3.5);
+\foreach \k/\h in {0/3, 1/0.75, 2/0.1875, 3/0.047} {\fill[orange!35] ({1.6*\k},0) rectangle ({1.6*\k+1.6},\h); \draw[orange!80!black] ({1.6*\k},\h) -- ({1.6*\k+1.6},\h);}
+\draw[very thick,blue] plot[domain=-2:5,samples=80] ({1.6*\x},{3/(1+pow(4,\x))});
+\foreach \x/\n in {-1.6/{\ell/2}, 0/{\ell}, 1.6/{2\ell}, 3.2/{4\ell}, 4.8/{8\ell}, 6.4/{16\ell}} {\draw (\x,0) -- (\x,-0.08) node[below,font=\footnotesize] {$\n$};}
+\node[left,font=\footnotesize] at (-3.4,3) {$1$};
+\node[right,font=\footnotesize,blue] at (-2.9,3.2) {$f(s)=\ell^2/(\ell^2+s^2)$};
+\node[font=\footnotesize] at (0.8,3.2) {$4^{0}$};
+\node[font=\footnotesize] at (2.4,0.98) {$4^{-1}$};
+\node[font=\footnotesize] at (4.0,0.45) {$4^{-2}$};
+\end{tikzpicture}
+\caption{The cut in the proof of \cref{lem:weak}. The part of $f$ beyond $2^k\ell$ weighs at most $4^{-k}$ (steps), and the count of close pairs up to $2^{k+1}\ell$ grows at most like $4^k\ell^{1+\alpha}$. So each block costs at most a constant times $\ell^{1+\alpha}$, and there are about $\log_2(\delta/\ell)$ blocks.}\label{fig:dyadic}
+\end{figure}
+
+
+\begin{theorem}[universality implies the peak]\label{thm:universal}
+\phantomsection\label{nt:universal}Let $H_N$ be random Hermitian $N\times N$ matrices with eigenvalues $x_1,\dots,x_N$.
+Suppose that
+\begin{enumerate}
+\item there is $h$ with $\PP(\|H_N\|\le h)\to1$;
+\item there is $C_1$ with $\E[(\#\{i:x_i\in[E,E+1/N]\})^3;\,\|H_N\|\le h]\le C_1$ for all $N$ and $E$;
+\item there are an open set $U$ and constants $\alpha>0$, $C_2$ such that for every $E\in U$ the two point correlation
+measures of the points $N(x_i-E)$ converge vaguely to a measure with a density $R_E(u,v)\le C_2|u-v|^\alpha$ for
+$|u-v|\le2$;
+\item for every $\vartheta>0$ there is a compact set $K\subset U$ such that with probability tending to one at most
+$\vartheta N$ of the $x_i$ lie outside $K$.
+\end{enumerate}
+Then for the thermofield double at any inverse temperature $\beta_T\ge0$, in particular for the maximally entangled
+state, and every $\eta>0$ there are $\eps>0$ and $s_0<\infty$ such that for all large $N$
+\[
+\PP\Big(\max_{t\le s_0N}K_N(t)\ge(1+\eps)\,\Kb_N\Big)\ge1-\eta .
+\]
+\end{theorem}
+
+Condition (3) with $\alpha=1$, $2$ and $4$ is what random matrix theory predicts for chaotic systems of the three symmetry
+classes. For independent random levels, the statistics expected of integrable systems, it fails: the density $R_E$ does not
+vanish on the diagonal.
+
+\begin{proof}
+We may take $\alpha\le1$. Let $\ell\le1$ and $n_i=\#\{j\ne i:N|x_i-x_j|<\ell\}$. We show first that
+\begin{equation}\label{eq:pairs}
+\limsup_{N\to\infty}\frac1N\,\E\Big[\sum_in_i\,;\ \|H_N\|\le h\Big]\le C_3\ell^{1+\alpha},
+\end{equation}
+with $C_3$ independent of $\ell$. Fix $\vartheta>0$ and take $K$ from (4), which we may suppose to lie in $[-h,h]$.
+
+\emph{Levels in $K$.} Take continuous functions $0\le g_1,g_2\le1$ with compact support, $g_1=1$ on $[0,1]$, $g_1=0$
+outside $[-1,2]$, $g_2=1$ on $[-1,1]$, $g_2=0$ outside $[-2,2]$, and put
+$W_N(E)=\sum_{i\ne j}g_1(N(x_i-E))g_2(N(x_j-x_i)/\ell)$. Let $K'$ be a compact neighbourhood of $K$ in $U$. A pair with
+$x_i\in K$ and $N|x_i-x_j|<\ell$ is counted in $W_N(E)$ with weight one for all $E\in[x_i-1/N,x_i]$ (\cref{fig:window}). So for large $N$ the
+number of such pairs is at most $N\int_{K'}W_N(E)\,dE$. By (2), $\E[W_N(E);\|H_N\|\le h]$ is bounded uniformly in $N$ and
+$E$, and by (3)
+\[
+\limsup_{N\to\infty}\E\,W_N(E)\le\int\!\!\int g_1(u)g_2\Big(\frac{v-u}\ell\Big)R_E(u,v)\,du\,dv\le C_4\ell^{1+\alpha}
+\]
+for $E\in U$. By Fatou's lemma the expected number of such pairs is at most $N(C_4|K'|\ell^{1+\alpha}+o(1))$, and
+$|K'|\le 2h+1$.
+
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\draw[->] (0,0) -- (10.6,0) node[right] {$E$};
+\fill[blue!20] (4,0) rectangle (6,2);
+\draw[very thick,blue] (0.6,0) -- (2,0) -- (4,2) -- (6,2) -- (8,0) -- (9.8,0);
+\fill (6,0) circle (2pt) node[below=2pt] {$x_i$};
+\fill (6.5,0) circle (2pt) node[below=2pt] {$x_j$};
+\draw (4,0) -- (4,-0.1) node[below] {$x_i-\frac1N$};
+\draw (2,0) -- (2,-0.1) node[below] {$x_i-\frac2N$};
+\draw (8,0) -- (8,-0.1) node[below] {$x_i+\frac1N$};
+\node[blue,font=\footnotesize] at (5,2.3) {$g_1(N(x_i-E))=1$};
+\node[font=\footnotesize] at (5,1.0) {length $\frac1N$};
+\end{tikzpicture}
+\caption{Trading a sum over pairs for an integral over energies. A pair with $x_i\in K$ and $N|x_i-x_j|<\ell$ is counted by $W_N(E)$ with weight one on a whole interval of energies of length $1/N$.}\label{fig:window}
+\end{figure}
+
+\emph{The other levels.} By the inequality of Cauchy and Schwarz (\cref{fig:bulk}),
+\[
+\E\Big[\sum_{x_i\notin K}n_i\,;\,\|H_N\|\le h\Big]\le\Big(\E\big[\#\{i:x_i\notin K\};\,\|H_N\|\le h\big]\Big)^{1/2}
+\Big(\E\Big[\sum_in_i^2\,;\,\|H_N\|\le h\Big]\Big)^{1/2}.
+\]
+The first factor is at most $(\vartheta N+o(N))^{1/2}$. Cut $[-h,h]$ into intervals of length $1/N$ and let $J$ be one
+of them together with its two neighbours. If $x_i$ lies in the middle one, then $n_i\le\#J$, the number of levels in $J$.
+So $\sum_in_i^2\le\sum_J(\#J)^3$, and by (2) the second factor is at most a constant times $N^{1/2}$.
+
+Adding, the upper limit in \eqref{eq:pairs} is at most $(2h+1)C_4\ell^{1+\alpha}+C_5\vartheta^{1/2}$. As $\vartheta$ is
+arbitrary, this gives \eqref{eq:pairs}.
+
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\fill[blue!22] plot[domain=-1.6:1.6,samples=60] ({2.6*\x},{1.5*sqrt(4-\x*\x)}) -- (4.16,0) -- (-4.16,0) -- cycle;
+\fill[orange!55] (-5.2,0) -- plot[domain=-2:-1.6,samples=30] ({2.6*\x},{1.5*sqrt(max(0,4-\x*\x))}) -- (-4.16,0) -- cycle;
+\fill[orange!55] (4.16,0) -- plot[domain=1.6:2,samples=30] ({2.6*\x},{1.5*sqrt(max(0,4-\x*\x))}) -- (5.2,0) -- cycle;
+\draw[thick] plot[domain=-2:2,samples=120] ({2.6*\x},{1.5*sqrt(max(0,4-\x*\x))});
+\draw[->] (-5.8,0) -- (5.8,0) node[right] {$x$};
+\draw (-4.16,0) -- (4.16,0);
+\node[font=\footnotesize,align=center] at (0,1.3) {$K$: universality at each energy,\\integrated over $K$};
+\node[font=\footnotesize,align=center] (e) at (5.3,2.5) {at most $\vartheta N$ levels:\\Cauchy and Schwarz};
+\draw[->] (e) -- (4.6,0.7);
+\node[below,font=\footnotesize] at (-5.2,0) {$-2$};
+\node[below,font=\footnotesize] at (5.2,0) {$2$};
+\end{tikzpicture}
+\caption{The two arguments in the proof of \cref{thm:universal}, drawn under the semicircle. Universality is used on a compact set $K$ inside the spectrum. The few levels outside it need only a second moment.}\label{fig:bulk}
+\end{figure}
+
+\emph{The thermofield double.} When $\|H_N\|\le h$, the weight of one eigenvector satisfies $c_j^2\le e^{2\beta_Th}/N$.
+A level of multiplicity $m_a$ has $c_a^2$ equal to the sum of its $m_a$ weights, so $c_ac_b$ is at most the sum of
+$c_ic_j$ over the eigenvectors of the two levels, and
+\[
+\sum_ac_a^4\le\frac{e^{4\beta_Th}}{N^2}\sum_am_a^2\le\frac{e^{4\beta_Th}}{N^2}\Big(N+\sum_in_i\Big),
+\]
+because two equal eigenvalues are within $\ell/N$ of each other for every $\ell$. By \eqref{eq:pairs},
+$\sum_a(m_a^2-m_a)=o(N)$ in probability, so $\sum_ac_a^4\le2e^{4\beta_Th}/N$ with probability tending to one. Also
+$M_N(\ell)\le e^{2\beta_Th}N^{-1}\E[\sum_in_i;\,\|H_N\|\le h]$. Now \eqref{eq:pairs} and \cref{lem:weak} finish the
+proof.
+\end{proof}
+
+\begin{corollary}[Wigner matrices]\label{thm:wigner}
+\phantomsection\label{nt:wigner}Let $H_N=X_N/\sqrt N$ and let $X_N$ be either a real symmetric matrix whose entries on and
+above the diagonal are independent copies of a random variable of mean zero, variance one and finite tenth moment, or a
+Hermitian matrix whose diagonal entries and real and imaginary parts above the diagonal are independent, centred and
+sub-Gaussian, of variance one on the diagonal and one half above it, with one law for the diagonal and one above. Then
+the conclusion of \cref{thm:universal} holds.
+\end{corollary}
+
+In particular it holds for matrices of random signs.
+
+\begin{proof}
+(1) holds with $h=3$ \cite{BY}. For (2), put $s_N(z)=N^{-1}\sum_i(x_i-z)^{-1}$. The number of levels in $[E,E+1/N]$ is at
+most $2t_0\,\Im s_N(E+1/2N+it_0/N)$ for $t_0\ge1$, and for a large constant $t_0$ the third moment of $\Im s_N$ there is
+bounded for $|E|\le4$, by Götze, Naumov and Tikhomirov in the real case \cite[Theorem~1.1]{GNT} and by Cacciapuoti,
+Maltsev and Schlein in the Hermitian case \cite[Theorem~1]{CMS}. For $|E|>4$ there are no levels when $\|H_N\|\le3$.
+(3) is fixed energy universality with $U=(-2,2)$, due to Aggarwal \cite[Theorem~1.7]{Aggarwal} for real symmetric
+matrices, where a finite moment of order $2+\eps$ is enough, and to Bourgade, Erd\H os, Yau and Yin
+\cite[Theorem~2.2]{BEYY} in the Hermitian case: the limit is that of the Gaussian ensemble, whose two point density at distance $r$ is at most a constant times $r$, or
+$r^2$ in the Hermitian case. (4) is the semicircle law.
+\end{proof}
+
+\subsection{A single basis vector}\label{sec:basis}
+
+In numerical work the start state is often a basis vector, and the matrix a matrix of random signs. The weights of such
+a state depend on the eigenvectors. Relabelling the basis takes care of almost all of this dependence.
+
+\begin{theorem}[basis vector]\label{thm:basis}
+\phantomsection\label{nt:basis}Let $H_N=X_N/\sqrt N$ with $X_N$ real symmetric, its entries on and above the diagonal
+independent copies of a random variable of mean zero and variance one which is sub-Gaussian, or has a symmetric law
+and a finite tenth moment. Then the conclusion of \cref{thm:universal} holds for the start state $\psi=e_1$, and so for
+every basis vector.
+\end{theorem}
+
+\begin{proof}
+In this proof $a$ and $b$ run over all the distinct eigenvalues, with $c_a=0$ if $e_1$ does not see $E_a$; this adds
+nothing to the sums. Let $P_a$ be the spectral projection of the level $E_a$, so that $c_a^2=\langle e_1,P_ae_1\rangle$, and let $m_a$ be its
+rank. The law of $H_N$ does not change when rows and columns are permuted by the same permutation, and this leaves the
+eigenvalues as they are. So in any expectation of the form $\E\sum_ac_a^2F_a$, where $F_a$ depends on the eigenvalues
+alone, we may replace $c_a^2$ by its average over the $N$ basis vectors, which is $m_a/N$ (\cref{fig:perm}).
+
+\emph{Close pairs.} Let $d_a$ be the number of levels $b\ne a$ with $N|E_a-E_b|<s$. Since
+$c_ac_b\le(c_a^2+c_b^2)/2$,
+\[
+M_N(s)\le\E\Big[\sum_ac_a^2d_a\,;\,\|H_N\|\le h\Big]=\frac1N\,\E\Big[\sum_am_ad_a\,;\,\|H_N\|\le h\Big]
+\le\frac1N\,\E\Big[\sum_in_i\,;\,\|H_N\|\le h\Big],
+\]
+where $n_i$ is as in the proof of \cref{thm:universal}, with $s$ in place of $\ell$. By \eqref{eq:pairs} the upper limit
+is at most $C_3s^{1+\alpha}$. The hypotheses of \cref{thm:universal} hold by the proof of \cref{thm:wigner}.
+
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\draw[->] (0,0) -- (5.6,0) node[below] {$k$};
+\draw[->] (0,0) -- (0,3.0);
+\foreach \k/\h in {1/0.02,2/0.16,3/0.01,4/0.11,5/0.07,6/0.22,7/0.03,8/0.09,9/0.01,10/0.14,11/0.04,12/0.10} {\fill[blue!60] ({0.42*\k-0.28},0) rectangle ({0.42*\k},{11*\h});}
+\node[font=\footnotesize] at (2.7,3.2) {$|u_a(k)|^2$, one eigenvector};
+\node[font=\footnotesize,align=center] at (6.6,1.9) {average over\\the $N$ labels};
+\draw[->,thick] (5.8,1.2) -- (7.4,1.2);
+\begin{scope}[shift={(8,0)}]
+\draw[->] (0,0) -- (5.6,0) node[below] {$k$};
+\draw[->] (0,0) -- (0,3.0);
+\foreach \k in {1,...,12} {\fill[orange!70] ({0.42*\k-0.28},0) rectangle ({0.42*\k},{11/12});}
+\node[font=\footnotesize] at (2.7,1.4) {$1/N$ for every $k$};
+\end{scope}
+\end{tikzpicture}
+\caption{A schematic of the first step in the proof of \cref{thm:basis}. One eigenvector puts very uneven weights on the basis vectors. Averaged over the labels, which the permutations allow, every weight is $1/N$.}\label{fig:perm}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\fill[blue!20] (0,0) rectangle (0.7,3.0);
+\draw[->] (-5.8,0) -- (6.6,0) node[right] {$N(x-E)$};
+\draw[->] (-5.8,0) -- (-5.8,3.8);
+\draw[very thick,blue] plot[domain=-8:9,samples=120] ({0.7*\x},{9*3/(\x*\x+9)});
+\draw[dashed] (-5.8,1.5) -- (6.3,1.5) node[right,font=\footnotesize] {$1/(2t_0)$};
+\draw (0,0) -- (0,-0.08) node[below,font=\footnotesize] {$0$};
+\draw (0.7,0) -- (0.7,-0.08) node[below right=-2pt,font=\footnotesize] {$1$};
+\node[font=\footnotesize] at (0.35,3.35) {window $J$};
+\node[font=\footnotesize,blue,right] at (2.2,2.3) {$t_0/(N^2(x-E)^2+t_0^2)$};
+\end{tikzpicture}
+\caption{The second step. An eigenvalue anywhere in the window $J=[E,E+1/N]$ contributes to $\Im\Phi(E+it_0/N)$ at least its weight times $N/2t_0$; drawn for $t_0=3$.}\label{fig:lorentz}
+\end{figure}
+
+\emph{Spread.} Let $\Phi(z)=\langle e_1,(H_N-z)^{-1}e_1\rangle$. Götze, Naumov and Tikhomirov bound the moments of the diagonal entries of the
+resolvent of a matrix whose entries have mean zero, variance one, a bounded moment of an order above four, and are at most $DN^{1/5}$ in
+absolute value
+\cite[Lemma~4.1]{GNT}. Let $\mathcal T_N$ be the event that all entries of $X_N$ are at most $DN^{1/5}$ in absolute value;
+$\PP(\mathcal T_N)\to1$. Cut the entry law at this size, subtract the mean and divide by the standard deviation, which
+tends to one. On $\mathcal T_N$ the matrix $X_N$ is that multiple of the new matrix, plus a multiple of the matrix of ones
+which vanishes for a symmetric law and is exponentially small in a power of $N$ for a sub-Gaussian one. So the bound of
+\cite{GNT} passes to $H_N$: there are constants $t_0\ge1$, $C_6$ with
+\[
+\E\big[(\Im\Phi(E+it_0/N))^2\,;\,\mathcal T_N\big]\le C_6\qquad(|E|\le h).
+\]
+Cut $[-h,h]$ into intervals $J=[E,E+1/N]$. Each eigenvalue in $J$ contributes to $\Im\Phi(E+it_0/N)$ at least its
+weight times $N/2t_0$ (\cref{fig:lorentz}), so the total weight of $e_1$ on $J$ is at most $2t_0N^{-1}\Im\Phi(E+it_0/N)$. The sum of
+$c_a^4$ over the levels in $J$ is at most the square of this weight. There are at most $2hN+2$ intervals, so
+\[
+\E\Big[\sum_ac_a^4\,;\,\mathcal T_N,\ \|H_N\|\le h\Big]\le\frac{C_7}N.
+\]
+By Markov's inequality, for every $\vartheta>0$ there is $C_0$ such that $\sum_ac_a^4\le C_0/N$, $\|H_N\|\le h$ and $\mathcal T_N$
+hold together with probability at least $1-\vartheta$ for all large $N$. Now \cref{lem:weak} applies, with $\mathcal F_N$ the event $\|H_N\|\le h$.
+\end{proof}
+
+The argument uses the law of the matrix twice, through the permutations and through one bound for the resolvent. The
+same proof works for any ensemble with these two properties which satisfies the hypotheses of \cref{thm:universal}.
+
+\subsection{Every start vector}\label{sec:anyvector}
+
+Permutations only reach basis vectors. For every other start vector there is a finer tool, the asymptotic normality of
+eigenvector projections proved by Bourgade and Yau.
+
+\begin{theorem}[every start vector]\label{thm:anyvector}
+\phantomsection\label{nt:anyvector}Let $H_N=X_N/\sqrt N$, where either $X_N$ is real symmetric, its entries on and above
+the diagonal independent copies of a random variable of mean zero and variance one with all moments finite, or $X_N$ is
+Hermitian and sub-Gaussian as in \cref{thm:wigner}. Let $\psi_N\in\mathbb C^N$ be
+unit vectors which do not depend on $H_N$. Then the conclusion of \cref{thm:universal} holds for the start states
+$\psi=\psi_N$.
+\end{theorem}
+
+So a matrix of random signs shows the peak from every start vector, for instance from $(1,\dots,1)/\sqrt N$.
+
+\begin{proof}
+Let $u_1,\dots,u_N$ be an orthonormal eigenbasis with eigenvalues $x_1\le\dots\le x_N$, let
+$w_i=|\langle u_i,\psi_N\rangle|^2$, and let $n_i$ be as in the proof of \cref{thm:universal}, with $s\le1$ in place of
+$\ell$. The weight $c_a^2$ of a level is the sum of the $w_i$ with $x_i=E_a$, and the rank of the level is at most
+$1+n_i$. Using $c_ac_b\le(c_a^2+c_b^2)/2$ for the first bound and the inequality of Cauchy and Schwarz on each level for
+the second,
+\begin{equation}\label{eq:two}
+\sum_{a\ne b,\ N|E_a-E_b|<s}c_ac_b\le\sum_iw_in_i,\qquad\sum_ac_a^4\le\sum_iw_i^2(1+n_i).
+\end{equation}
+
+Bourgade and Yau prove that there is $\tau>0$ such that for the indices $i$ with $i\le N^{1/4}$, or
+$N^{1-\tau}\le i\le N-N^{1-\tau}$, or $i\ge N-N^{1/4}$, the moments of $Nw_i$ converge to those of the square of a
+Gaussian variable, complex in the Hermitian case, uniformly in $i$ and in the real unit vector
+\cite[Theorem~1.2]{BY2}. Write $\psi_N=\psi'+i\psi''$ with $\psi'$ and $\psi''$ real. Then
+$w_i\le2|\langle u_i,\psi'\rangle|^2+2|\langle u_i,\psi''\rangle|^2$, and the theorem applies to $\psi'$ and to $\psi''$
+after they are normalised. So $\E w_i^m\le C_mN^{-m}$ for these indices. The other indices form a set $I$ with
+$|I|\le 2N^{1-\tau}$ (\cref{fig:index}), and with probability tending to one $\max_iw_i\le N^{-1+\tau/8}$ \cite[Theorem~2.16]{BEKYY}. Let
+$\mathcal F_N$ be the event that this holds and $\|H_N\|\le h$.
+
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\fill[blue!45] (0,0) rectangle (1.7,0.6);
+\fill[orange!70] (1.7,0) rectangle (3.6,0.6);
+\fill[blue!45] (3.6,0) rectangle (9.6,0.6);
+\fill[orange!70] (9.6,0) rectangle (11.5,0.6);
+\fill[blue!45] (11.5,0) rectangle (13.2,0.6);
+\draw (0,0) rectangle (13.2,0.6);
+\foreach \x/\n in {0/{1}, 1.7/{N^{1/4}}, 3.6/{N^{1-\tau}}, 9.6/{N-N^{1-\tau}}, 11.5/{N-N^{1/4}}, 13.2/{N}} {\draw (\x,0) -- (\x,-0.12) node[below,font=\footnotesize] {$\n$};}
+\node[font=\footnotesize] at (6.6,0.3) {$\mathbb E\,w_i^m\le C_mN^{-m}$};
+\node[font=\footnotesize,align=center] (gap) at (6.6,1.7) {the set $I$: at most $2N^{1-\tau}$ indices,\\each with $w_i\le N^{-1+\tau/8}$};
+\draw[->] (gap) -- (2.5,0.75);
+\draw[->] (gap) -- (10.7,0.75);
+\end{tikzpicture}
+\caption{The indices in the proof of \cref{thm:anyvector}, not to scale. Blue: the eigenvector moments are known. Orange: few indices, where a bound on the largest weight is enough.}\label{fig:index}
+\end{figure}
+
+\emph{Close pairs.} For $i\notin I$, Hölder's inequality with exponents $5$ and $5/4$ bounds $\E[w_in_i;\mathcal F_N]$ by
+$(\E w_i^5)^{1/5}(\E[n_i^{5/4};\,\|H_N\|\le h])^{4/5}$. Summing over $i$ with Hölder's inequality once more,
+\[
+\sum_{i\notin I}\E[w_in_i;\mathcal F_N]\le C\Big(\frac1N\sum_i\E[n_i^{5/4};\,\|H_N\|\le h]\Big)^{4/5}.
+\]
+Now $n^{5/4}=n^{3/4}(n^2)^{1/4}$, so the sum of the expectations is at most
+$(\sum_i\E n_i)^{3/4}(\sum_i\E n_i^2)^{1/4}$, restricted to $\|H_N\|\le h$. By \eqref{eq:pairs}, with $\alpha=1$, the first
+sum is at most $CNs^2$ for large $N$, and the second is at most $CN$, as in the proof of \cref{thm:universal}. So the
+right side is at most $Cs^{6/5}$ (\cref{fig:exponent}). For $i\in I$,
+\[
+\sum_{i\in I}w_in_i\le N^{-1+\tau/8}|I|^{1/2}\Big(\sum_in_i^2\Big)^{1/2},
+\]
+whose expectation on $\mathcal F_N$ is $O(N^{-3\tau/8})$. Hence $\limsup M_N(s)\le Cs^{6/5}$.
+
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\fill[green!18] (0,2.2) rectangle (6.667,4.4);
+\draw[->] (0,0) -- (10.8,0) node[right] {$q$};
+\draw[->] (0,0) -- (0,4.8) node[above] {exponent of $s$};
+\draw[very thick,blue] plot[domain=1:1.5,samples=60] ({20*(\x-1)},{2.2*2*(2-\x)/\x});
+\draw[dashed] (0,2.2) -- (10.4,2.2);
+\draw[dotted] (6.667,0) -- (6.667,2.2);
+\fill (5,2.64) circle (2pt);
+\node[right,font=\footnotesize] at (5.05,2.9) {$q=5/4$, exponent $6/5$};
+\foreach \x/\n in {0/{1}, 5/{5/4}, 6.667/{4/3}, 10/{3/2}} {\draw (\x,0) -- (\x,-0.08) node[below,font=\footnotesize] {$\n$};}
+\foreach \y/\n in {2.2/{1}, 4.4/{2}} {\draw (0,\y) -- (-0.08,\y) node[left,font=\footnotesize] {$\n$};}
+\node[font=\footnotesize] at (2.3,1.4) {larger than $1$: good enough};
+\node[font=\footnotesize,blue] at (8.6,1.0) {$2(2-q)/q$};
+\end{tikzpicture}
+\caption{How much room the last step has. With Hölder exponents $q/(q-1)$ and $q$ the bound on the weighted close pairs is a constant times $s^{2(2-q)/q}$. Anything above the first power of $s$ will do, so any $q<4/3$ works.}\label{fig:exponent}
+\end{figure}
+
+\emph{Spread.} For $i\notin I$ the inequality of Cauchy and Schwarz gives
+$\E[w_i^2(1+n_i);\mathcal F_N]\le CN^{-2}(\E[(1+n_i)^2;\,\|H_N\|\le h])^{1/2}$, and these add up to at most $C/N$. The sum
+over $I$ is at most $N^{-2+\tau/4}|I|^{1/2}(\sum_i(1+n_i)^2)^{1/2}$, with expectation $O(N^{-1-\tau/4})$. So
+$\E[\sum_ac_a^4;\mathcal F_N]\le C/N$, and Markov's inequality gives the events of \cref{lem:weak}.
+\end{proof}
+
+\subsection{A window of energies, sparse graphs and band matrices}\label{sec:window}
+
+Besides the repulsion, \cref{thm:universal} asks for a bound on the norm, for a third moment of the number of levels in an
+interval of length $1/N$, and for few levels outside the set where universality holds. For a state which lives in a window
+of energies inside the bulk none of the three is needed. Such a state is the microcanonical version of the thermofield
+double.
+
+\begin{theorem}[a window of energies]\label{thm:window}
+Let \phantomsection\label{nt:window}$H_N$ be random Hermitian $N\times N$ matrices with eigenvalues $x_1,\dots,x_N$ and
+eigenvectors $|j\rangle$, let $K$ be a compact set, let $g\ge0$ be a bounded function which vanishes outside $K$, and let
+\[
+P_N(s)=\#\{(i,j):\ i\ne j,\ x_i,x_j\in K,\ N|x_i-x_j|<s\}.
+\]
+Suppose that
+\begin{enumerate}
+\item there are constants $\alpha>0$ and $C'$ with $\limsup_{N\to\infty}N^{-1}\E\,P_N(s)\le C's^{1+\alpha}$ for all
+$s\in(0,1]$;
+\item there is $c_0>0$ with $\PP(\sum_jg(x_j)\ge c_0N)\to1$.
+\end{enumerate}
+Then the conclusion of \cref{thm:random} holds for the state $\psi_N=\sum_jw_j^{1/2}\,|j\rangle\otimes|j\rangle$ with
+$w_j=g(x_j)/\sum_kg(x_k)$, evolving under $H_N\otimes1$.
+\end{theorem}
+
+No condition is put on the norm of $H_N$, on the levels outside $K$ or on the eigenvectors.
+
+\begin{proof}
+The function $K_N(t)$ depends on $H_N$ and $\psi_N$ only through the spectral measure $\sum_jw_j\delta_{x_j}$. So we may
+replace $H_N$ by its restriction to the span of the eigenvectors with $w_j>0$. Its norm is at most
+$h=\max_{x\in K}|x|$ and its dimension at most $N$. We check the hypotheses of \cref{lem:weak}, where we may take
+$\alpha\le1$, with $\mathcal F_N=\{\sum_jg(x_j)\ge c_0N\}$. On $\mathcal F_N$ every $w_j$ is at most
+$\|g\|_\infty/c_0N$.
+
+A level $E_a$ of multiplicity $m_a$ has as $c_a^2$ the sum of the $m_a$ weights $w_j$ with $x_j=E_a$. The levels with
+$c_a>0$ lie in $K$ and equal eigenvalues are closer than $1/N$, so $\sum_a(m_a^2-m_a)\le P_N(1)$, the sum being over
+these levels, and
+\[
+\sum_ac_a^4\le\Big(\frac{\|g\|_\infty}{c_0N}\Big)^2\big(N+P_N(1)\big).
+\]
+By (1) and Markov's inequality, for every $\vartheta>0$ and all large $N$ one has $P_N(1)\le2(C'+1)N/\vartheta$ with
+probability at least $1-\vartheta/2$. This gives the events $\Gc_N$. Finally $c_a$ is at most the sum of the $w_j^{1/2}$
+with $x_j=E_a$, so $c_ac_b$ is at most the sum of $(w_iw_j)^{1/2}$ over the pairs of eigenvalues at $E_a$ and $E_b$, and
+on $\mathcal F_N$
+\[
+\sum_{a\ne b,\ N|E_a-E_b|<s}c_ac_b\le\frac{\|g\|_\infty}{c_0N}\,P_N(s).
+\]
+Hence $\limsup_{N\to\infty}M_N(s)\le C'\|g\|_\infty s^{1+\alpha}/c_0$.
+\end{proof}
+
+\begin{corollary}[sparse random graphs]\label{cor:sparse}
+\phantomsection\label{nt:sparse}Fix $\delta_0>0$, let $N^{\delta_0-1}\le\mathsf p\le1/2$, and let $\mathsf A_N$ be the
+adjacency matrix of the random graph on $N$ vertices in which every pair of vertices, equal ones included, is joined with
+probability $\mathsf p$, independently. Let $H_N=\mathsf A_N/\sqrt{N\mathsf p(1-\mathsf p)}$ and let $g\ge0$ be
+continuous, not identically zero, with compact support in $(-2,2)$. Then the conclusion of \cref{thm:window} holds.
+\end{corollary}
+
+\begin{proof}
+Write $H_N=B+f|e\rangle\langle e|$ with $e=N^{-1/2}(1,\dots,1)$ and $f=(N\mathsf p/(1-\mathsf p))^{1/2}$. The entries of
+$B$ are independent, centred, of variance $1/N$ and at most $\mathsf q^{-1}$ in modulus, where
+$\mathsf q=(N\mathsf p(1-\mathsf p))^{1/2}$. This is the model of \cite[Definition~2.1]{HLY} with sparsity $\mathsf q$
+and mean $f$. The empirical measure of its eigenvalues converges to the semicircle law \cite{EKYY}, the one eigenvalue
+near $f$ playing no part, and this gives (2) of \cref{thm:window}.
+
+For (1) let $\rho$ be the density of the semicircle law, $E_0\in(-2,2)$, $b>0$ with $[E_0-b,E_0+b]\subset(-2,2)$,
+$O\ge0$ smooth with compact support and
+\[
+W_N(E)=\sum_{i\ne j}O\big(N\rho(E_0)(x_i-E),\,N\rho(E_0)(x_j-E)\big).
+\]
+By \cite[Theorem~2.2]{HLY} the two point correlation functions of $H_N$, averaged over the energies in such a window, have
+the limits of the Gaussian orthogonal ensemble. The latter vanish linearly on the diagonal, so
+\[
+\limsup_{N\to\infty}\frac1{2b}\int_{E_0-b}^{E_0+b}\E\,W_N(E)\,dE\le C\int\!\!\int O(u,v)\,|u-v|\,du\,dv
+\]
+with $C$ depending only on $E_0$ and $b$. Take $O(u,v)=g_1(u)\,g_2((v-u)/\rho(E_0)s)$ with smooth functions
+$g_1,g_2\ge0$ of compact support which equal one on $[0,1]$ and on $[-1,1]$; the right side is then at most a constant times
+$s^2$. A pair with $|x_i-E_0|\le b/2$ and
+$N|x_i-x_j|<s$ is counted in $W_N(E)$ with weight one for all $E\in[x_i-1/N\rho(E_0),x_i]$. So the expected number of
+such pairs is at most a constant times $Ns^2$. Finitely many intervals $[E_0-b/2,E_0+b/2]$ cover the support of $g$, so
+(1) holds with $\alpha=1$.
+\end{proof}
+
+So the continuous time walk on a sparse random graph, started in a window state, has the peak. The one large eigenvalue
+of $H_N$ lies outside the window.
+
+\begin{corollary}[random band matrices]\label{cor:band}
+\phantomsection\label{nt:band}Let $N=LW$ with $L\ge3$ and $W\ge N^{1/2+c}$, $c>0$. Cut the indices into $L$ consecutive
+blocks of length $W$, arranged on a circle, and let $H_N$ be Hermitian with independent Gaussian entries, complex above
+the diagonal and real on it, of variance $1/3W$ if the two indices lie in the same or in neighbouring blocks, and zero
+otherwise. Then the conclusion of \cref{thm:universal} holds: the thermofield double at every temperature, in particular
+the maximally entangled state, has the peak.
+\end{corollary}
+
+\begin{proof}
+We check the hypotheses of \cref{thm:universal} with $U=(-2,2)$. (1) Each row and each column of blocks has three nonzero
+blocks, so $\|H_N\|$ is at most three times the largest norm of a block. A block is $3^{-1/2}$ times a normalised
+Gaussian matrix of size $W$, whose norm exceeds $3$ with probability exponentially small in $W$ \cite{AGZ}, and there
+are at most $3L$ blocks.
+
+(2) Condition on the blocks off the diagonal. Then $\sqrt3\,H_N$ is a fixed Hermitian matrix plus independent matrices
+of the Gaussian unitary ensemble in the diagonal blocks, which is the deformed block Gaussian model of
+\cite[(1.9)]{PSSS}. By \cite[Theorem~3]{PSSS} the number $n$ of its eigenvalues in an interval $I$ satisfies
+$\E\prod_{k<m}(n-k)\le(CN|I|)^m$ for every $m\ge1$. Taking $|I|=\sqrt3/N$ and $m=1,2,3$ bounds the third moment of the
+number of eigenvalues of $H_N$ in $[E,E+1/N]$, uniformly in $N$ and $E$.
+
+(3) By \cite[Theorem~2.6]{YY}, for every $E\in(-2,2)$ the two point correlation functions of $H_N$ at energy $E$ and
+scale $1/N$ converge, against smooth test functions, to those of the Gaussian unitary ensemble. With the bound in (2) this
+is vague convergence, and the limit $\rho(E)^2\big(1-(\sin\pi\rho(E)r/\pi\rho(E)r)^2\big)$, $r=u-v$, is at most a
+constant times $r^2$. (4) The semicircle law holds \cite[Theorem~2.3]{YY}.
+\end{proof}
+
+Band matrices are the standard model of the passage from extended to localised eigenvectors, which in one dimension is
+expected when $W$ is of order $N^{1/2}$ \cite{YY}. \Cref{cor:band} gives the peak on the extended side down to that order.
+On the localised side the levels are expected to be independent, and independent levels show no peak in
+\cref{sec:numerics}. Whether the peak is absent for band matrices with $W$ far below $N^{1/2}$ is not known. Spread
+complexity across transitions of this kind has been studied numerically \cite{SRW,BN}.
+
+\subsection{Measured lists of levels}\label{sec:measured}
+For equal weights the curve $K(t)$ depends only on the list of levels, so it can be computed from resonance
+frequencies. Resonances of chaotic microwave cavities with time reversal symmetry \cite{Graf92}, with that
+symmetry broken \cite{SAOO95}, and of microwave networks with symplectic symmetry \cite{RAJ16} have been
+measured. A measured list differs from the true one: lines are missed, frequencies carry errors, and some
+lines are false. Removing levels at random moves the spacing statistics towards those of independent levels
+\cite{BP06}. The peak is nevertheless stable.
+
+\begin{theorem}[defective lists of levels]\label{thm:defects}
+\phantomsection\label{nt:defects}Let $H_N$ and $K$ be as in \cref{thm:window}, with hypothesis \textup{(1)}
+there, and let $c_1>0$ and $\rho_0>0$. For every $\eta>0$ there are $r,\varphi,\eps>0$ and $s_0<\infty$ with
+the following property. Let $y_k$, $k\le\varphi N$, be points of $K$, independent of each other and of $H_N$,
+with densities at most $\rho_0$. Then for all large $N$, with probability at least $1-\eta$, every list of
+points $z_i$ with weights $v_i$ formed as follows satisfies $\max_{t\le s_0N}K(t)\ge(1+\eps)\Kb$:
+\begin{enumerate}
+\item take any set of the levels $x_j$ in $K$, and replace each of them by a point $z$ with
+$N|z-x_j|\le r$;
+\item add any of the points $y_k$;
+\item give the points of the list weights $v_i\in[0,1]$ with $V=\sum_iv_i\ge c_1N$.
+\end{enumerate}
+Here $K(t)$ and $\Kb$ belong to the Hamiltonian with diagonal entries $z_i$ and the state with components
+$\sqrt{v_i/V}$.
+\end{theorem}
+
+\begin{proof}
+We apply \cref{thm:main} with $2N$ as the large parameter, which is at least the number of points when
+$\varphi\le1$. Put $f(u)=\ell^2/(\ell^2+u^2)$ and $\delta=\ell^{1/6}$ with $6\delta\le1$, and take $r=\ell/2$.
+The norm of the Hamiltonian is at most $h=\max_{x\in K}|x|+1$.
+
+\emph{Spread.} A level $E_a$ of the list has $c_a^2=\sum_{z_i=E_a}v_i/V$. If $m_a$ points sit at $E_a$, then
+$c_a^2\le m_a/c_1N$, so $\sum_ac_a^4$ is at most $(c_1N)^{-2}\sum_am_a^2$. Here $\sum_am_a^2$ is the number
+of points plus the number of ordered pairs of different points which coincide. A coinciding pair of kept
+levels has $N|x_i-x_j|\le\ell<1$, so there are at most $P_N(1)$ of them. A coinciding pair with an added
+point has $N|y_k-x_j|<1$ or $N|y_k-y_{k'}|<1$. The expected number of such pairs, over all levels in $K$
+and all added points, is at most a constant times $N$. So by Markov's inequality there is $C_0$, not
+depending on $\varphi\le1$ or $\ell$, such that $\sum_ac_a^4\le C_0/2N$ with probability at least
+$1-\eta/2$, for every list at once. By \cref{lem:spread} then $\Kb\ge2\kappa N$ with $\kappa>0$ depending only
+on $C_0$.
+
+\emph{Close pairs.} We have $c_ac_b\le\sum\sqrt{v_iv_j}/V\le\sum1/c_1N$, the sums being over the points
+$z_i=E_a$ and $z_j=E_b$. Hence $R(\ell,\delta)$, with $2N$ in place of $N$, is at most
+\[
+\frac1{c_1N}\sum_{i\ne j,\ N|z_i-z_j|<2\delta}f\big(N|z_i-z_j|\big).
+\]
+For two kept levels, $N|z_i-z_j|\ge N|x_i-x_j|-\ell$, which gives $f(N|z_i-z_j|)\le3f(N|x_i-x_j|)$, and
+$N|x_i-x_j|<2\delta+\ell\le3\delta$. So their part is at most $3S_1/c_1$, where
+\[
+S_1=\frac1N\sum_{i\ne j,\ x_i,x_j\in K,\ N|x_i-x_j|<3\delta}f\big(N|x_i-x_j|\big).
+\]
+In the same way the pairs of an added point and a kept level give at most $6S_2/c_1$, and the pairs of two
+added points at most $S_3/c_1$, where
+\[
+S_2=\frac1N\sum_{k}\sum_{x_j\in K}f\big(N|y_k-x_j|\big),\qquad S_3=\frac1N\sum_{k\ne k'}f\big(N|y_k-y_{k'}|\big).
+\]
+None of $S_1,S_2,S_3$ depends on the choices made in forming the list. The computation in the proof of
+\cref{lem:weak}, with $\E P_N(s)/N$ in place of $M_N(s)$, gives
+$\limsup_N\E S_1=o(\ell)$. Since the integral of $f(N|u|)$ over the line is $\pi\ell/N$ and the added points
+are independent of the rest, $\E S_2\le\pi\rho_0\varphi\ell$ and $\E S_3\le\pi\rho_0\varphi^2\ell$.
+
+\emph{Conclusion.} By Markov's inequality the probability that $R(\ell,\delta)>\ell\kappa^2/48h$ for some list
+is at most $48h/\kappa^2$ times $o(1)+7\pi\rho_0\varphi/c_1$. Fix $\ell$ small and then $\varphi$ small, so
+that this is below $\eta/2$ and the other term $2\gamma h\ell^{3/2}$ in \eqref{eq:cond} is small enough, as
+in the proof of \cref{thm:random}. Now \cref{thm:main} applies.
+\end{proof}
+
+No bound is put on the number of missed lines, only on the number that remain, though the constants become
+worse as $c_1$ decreases. For equal weights the theorem also covers perturbations. If the spectrum of $H_N$
+lies in $K$ and $H'$ is any Hermitian matrix with $\|H'\|\le r/N$, chosen with full knowledge of $H_N$, then by
+Weyl's inequality the levels of $H_N+H'$ are within $r/N$ of those of $H_N$, so the peak is still there.
+
+The test this suggests for an experiment is to take the resonances in a frequency window, give them equal
+weights, compute the Lanczos coefficients of the diagonal matrix with full reorthogonalisation, and compare
+$\max_tK(t)$ with $\Kb$. Since an uneven density of levels can produce a peak by itself \cite{EHJP}, the list should
+first be unfolded, and it should be compared with random lists of the same length and density. Cavities whose ray
+dynamics is integrable serve as the control, since in \cref{sec:numerics} independent levels of even density show no
+peak. \Cref{sec:nuclear} does this with measured nuclear levels.

@@ -1,0 +1,18 @@
+N= 4 A=zero       sigma=0.3  E S / bound = 0.338 +- 0.010   close pairs s=0.5: 0.16100 <= 2.77778
+N= 4 A=zero       sigma=1.0  E S / bound = 0.342 +- 0.013   close pairs s=0.5: 0.00467 <= 0.25000
+N= 4 A=two levels sigma=0.3  E S / bound = 0.128 +- 0.008   close pairs s=0.5: 0.04867 <= 2.77778
+N= 4 A=two levels sigma=1.0  E S / bound = 0.172 +- 0.006   close pairs s=0.5: 0.00100 <= 0.25000
+N= 4 A=ladder     sigma=0.3  E S / bound = 0.001 +- 0.000   close pairs s=0.5: 0.00000 <= 2.77778
+N= 4 A=ladder     sigma=1.0  E S / bound = 0.011 +- 0.000   close pairs s=0.5: 0.00000 <= 0.25000
+N=16 A=zero       sigma=0.3  E S / bound = 0.466 +- 0.013   close pairs s=0.5: 0.17833 <= 2.77778
+N=16 A=zero       sigma=1.0  E S / bound = 0.462 +- 0.011   close pairs s=0.5: 0.00650 <= 0.25000
+N=16 A=two levels sigma=0.3  E S / bound = 0.246 +- 0.022   close pairs s=0.5: 0.06867 <= 2.77778
+N=16 A=two levels sigma=1.0  E S / bound = 0.253 +- 0.005   close pairs s=0.5: 0.00200 <= 0.25000
+N=16 A=ladder     sigma=0.3  E S / bound = 0.002 +- 0.000   close pairs s=0.5: 0.00000 <= 2.77778
+N=16 A=ladder     sigma=1.0  E S / bound = 0.038 +- 0.001   close pairs s=0.5: 0.00017 <= 0.25000
+N=48 A=zero       sigma=0.3  E S / bound = 0.471 +- 0.010   close pairs s=0.5: 0.18644 <= 2.77778
+N=48 A=zero       sigma=1.0  E S / bound = 0.596 +- 0.124   close pairs s=0.5: 0.00539 <= 0.25000
+N=48 A=two levels sigma=0.3  E S / bound = 0.263 +- 0.017   close pairs s=0.5: 0.07028 <= 2.77778
+N=48 A=two levels sigma=1.0  E S / bound = 0.279 +- 0.008   close pairs s=0.5: 0.00247 <= 0.25000
+N=48 A=ladder     sigma=0.3  E S / bound = 0.003 +- 0.000   close pairs s=0.5: 0.00006 <= 2.77778
+N=48 A=ladder     sigma=1.0  E S / bound = 0.050 +- 0.001   close pairs s=0.5: 0.00022 <= 0.25000

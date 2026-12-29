@@ -1,0 +1,156 @@
+\section{The theorem for one Hamiltonian}\label{sec:theorem}
+
+\subsection{The chain}
+
+\phantomsection\label{nt:setup}Let $H$ be a Hermitian matrix and $\psi$ a unit vector. Let $E_1,\dots,E_d$ be the
+distinct eigenvalues of $H$ for which the projection of $\psi$ on the eigenspace is not zero, let $c_a>0$ be its
+length and $e_a$ the unit vector along it. So $\psi=\sum_ac_ae_a$ and $He_a=E_ae_a$, and the vectors $H^k\psi$ span the
+same space as $e_1,\dots,e_d$. In that space let $\psi_0=\psi,\psi_1,\dots,\psi_{d-1}$ be the orthonormal basis
+obtained from $\psi,H\psi,H^2\psi,\dots$, in which $H$ is tridiagonal with entries
+$b_n=\langle\psi_n,H\psi_{n-1}\rangle>0$ next to the diagonal. Put $\Nn=\sum_nn\,|\psi_n\rangle\langle\psi_n|$. The
+\emph{Krylov complexity}, or spread complexity \cite{PCASA,BCMW}, is
+\[
+K(t)=\langle\psi(t),\Nn\,\psi(t)\rangle,\qquad\psi(t)=e^{-itH}\psi .
+\]
+Write $n_{ab}=\langle e_a,\Nn e_b\rangle$. The components $\langle\psi_n,e_a\rangle$ are real, so $n_{ab}$ is a real
+symmetric matrix,
+\begin{equation}\label{eq:cos}
+K(t)=\sum_{a,b}c_ac_b\,n_{ab}\cos\big((E_a-E_b)t\big),
+\end{equation}
+and the long time average of $K$ is $\Kb=\sum_ac_a^2n_{aa}$. In particular $K$ is an even function of $t$, and
+$K(0)=0$. For $\lambda>0$ put $P_\lambda(\omega)=\lambda^2/(\lambda^2+\omega^2)$. Integrating \eqref{eq:cos},
+\begin{equation}\label{eq:area}
+\lambda\int_0^\infty e^{-\lambda t}K(t)\,dt-\Kb=\sum_{a\ne b}c_ac_b\,n_{ab}\,P_\lambda(E_a-E_b)=:A(\lambda).
+\end{equation}
+The quantity $A(\lambda)/\lambda$ is the area between $K$ and its long time average, weighted by $e^{-\lambda t}$.
+
+\subsection{Three lemmas}
+
+\begin{lemma}\label{lem:speed}
+If $b_n\le h$ for all $n$, then $\|[H,\Nn]\|\le2h$ and $0\le K(t)\le2ht$ for $t\ge0$.
+\end{lemma}
+
+\begin{proof}
+In the basis $(\psi_n)$ the commutator $[H,\Nn]$ has the entries $\pm b_n$ next to the diagonal and no others, so its
+norm is at most $2\max_nb_n$. And $K'(t)=\langle\psi(t),i[H,\Nn]\psi(t)\rangle$.
+\end{proof}
+
+One may take $h=\|H\|$, since $b_n\le\|H\|$.
+
+\begin{lemma}\label{lem:far}
+\phantomsection\label{nt:chi}Let $\chi(u)$ be $1$ for $|u|\le1$, $2-|u|$ for $1\le|u|\le2$ and $0$ beyond. For all
+$\lambda,\Delta>0$, with $\gamma=(20/7)^{1/4}<1.31$,
+\[
+\Big|\sum_{a\ne b}c_ac_b\,n_{ab}\,P_\lambda(E_a-E_b)\big(1-\chi\big(\tfrac{E_a-E_b}\Delta\big)\big)\Big|
+\le\gamma\,\|[H,\Nn]\|\,\frac{\lambda^2}{\Delta^3}.
+\]
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:Mab}Let $M_{ab}=\langle e_a,[H,\Nn]e_b\rangle=(E_a-E_b)\,n_{ab}$ and
+$g(\omega)=P_\lambda(\omega)(1-\chi(\omega/\Delta))/\omega$, which vanishes on $[-\Delta,\Delta]$. The sum is
+$\sum_{a,b}c_ac_bM_{ab}\,g(E_a-E_b)$. The function $g$ is continuous and it and its derivative are square integrable,
+so $g(\omega)=\int\nu(s)e^{is\omega}ds$ with $\nu$ integrable, and therefore
+\[
+\sum_{a,b}c_ac_bM_{ab}\,g(E_a-E_b)=\int\nu(s)\,\sum_{a,b}c_ac_bM_{ab}e^{is(E_a-E_b)}\,ds
+=\int\nu(s)\,\langle\psi(s),[H,\Nn]\,\psi(s)\rangle\,ds .
+\]
+So the sum is at most $\|[H,\Nn]\|\int|\nu|$. By Carlson's inequality
+$\big(\int|\nu|\big)^2\le\|g\|_2\,\|g'\|_2$: indeed for every $r>0$, by the Cauchy--Schwarz inequality,
+$\big(\int|\nu|\big)^2\le\frac\pi r\int(r^2+s^2)\,|\nu|^2$, and the best $r$ gives $2\pi\|\nu\|_2\|s\nu\|_2
+=\|g\|_2\|g'\|_2$. For $|\omega|\ge\Delta$ we have $|g|\le\lambda^2/|\omega|^3$. The derivative of
+$P_\lambda(\omega)/\omega$ is $-\lambda^2(\lambda^2+3\omega^2)/\omega^2(\lambda^2+\omega^2)^2$, of absolute value at
+most $3\lambda^2/\omega^4$, and the derivative of $\chi(\omega/\Delta)$ adds at most $\lambda^2/|\omega|^3\Delta\le
+2\lambda^2/\omega^4$, on $\Delta<|\omega|<2\Delta$. So $|g'|\le5\lambda^2/\omega^4$. Integrating,
+$\|g\|_2^2\le\frac{2\lambda^4}{5\Delta^5}$ and $\|g'\|_2^2\le\frac{50\lambda^4}{7\Delta^7}$, which gives the bound.
+\end{proof}
+
+\begin{lemma}\label{lem:spread}
+$\Kb\ge\frac12\lfloor1/(4\sum_ac_a^4)\rfloor$.
+\end{lemma}
+
+So the long time average of the complexity is at least of the order of the number of levels on which the state is
+spread.
+
+\begin{proof}
+The long time average of the probability to be at site $n$ is
+$p_n=\sum_ac_a^2|\langle\psi_n,e_a\rangle|^2$. For an integer $L$ put
+$w_a=\sum_{n<L}|\langle\psi_n,e_a\rangle|^2$. Then $0\le w_a\le1$ and $\sum_aw_a=\min(L,d)$, so
+$\sum_{n<L}p_n=\sum_ac_a^2w_a\le(\sum_ac_a^4)^{1/2}(\sum_aw_a^2)^{1/2}\le(L\sum_ac_a^4)^{1/2}$. With
+$L=\lfloor1/(4\sum c_a^4)\rfloor$ this is at most $\frac12$, so half of the probability is on sites $n\ge L$, and
+$\Kb=\sum_nnp_n\ge L/2$.
+\end{proof}
+
+\subsection{The peak}
+
+\phantomsection\label{nt:N}Let $N\ge d$; it is the large parameter, and in the applications it is the size of the
+matrix. Time will be measured in units of $N$, the order of the inverse level spacing. For $\ell,\delta>0$ put
+\[
+R(\ell,\delta)=\sum_{a\ne b,\ N|E_a-E_b|<2\delta}c_ac_b\,\frac{\ell^2}{\ell^2+N^2(E_a-E_b)^2},
+\]
+the weight of the pairs of levels closer than $2\delta$ mean spacings.
+
+\begin{theorem}\label{thm:main}
+Let $b_n\le h$, let $N\ge d$ and $\Kb\ge\kappa N$ with $\kappa>0$, and let $0<\ell\le h$ and $\delta>0$ be such that
+\begin{equation}\label{eq:cond}
+2\gamma h\,\frac{\ell^2}{\delta^3}+R(\ell,\delta)\le\frac{\ell\kappa^2}{24h}.
+\end{equation}
+Then there is a time $t\le sN$ with
+\[
+K(t)\ge(1+\eps)\,\Kb,\qquad\eps=\frac{\ell\kappa^2}{24h},\qquad s=\frac1\ell\log\frac1\eps .
+\]
+\end{theorem}
+
+\begin{proof}
+Take $\lambda=\ell/N$. In \eqref{eq:area} split each term with $\chi(\cdot/\Delta)$, $\Delta=\delta/N$ (\cref{fig:split}). By
+\cref{lem:far,lem:speed} the part with $1-\chi$ is at most $2\gamma h\lambda^2/\Delta^3=2\gamma hN\ell^2/\delta^3$. In
+the other part $0\le\chi\le1$, the terms vanish unless $|E_a-E_b|<2\Delta$, and $|n_{ab}|\le\|\Nn\|\le N$; so it is at
+most $N\,R(\ell,\delta)$. Hence
+\begin{equation}\label{eq:smallarea}
+|A(\lambda)|\le N\Big(2\gamma h\frac{\ell^2}{\delta^3}+R(\ell,\delta)\Big)\le N\eps .
+\end{equation}
+Suppose that $K(t)<(1+\eps)\Kb$ for all $t\le sN$ (\cref{fig:deficit}), and put $Y=(1+\eps)\Kb$ and $x=\lambda Y/2h$. Since
+$K(t)\le2ht$ and $K(t)\le N$ for all $t$,
+\[
+\lambda\int_0^\infty e^{-\lambda t}K(t)\,dt\le\lambda\int_0^\infty e^{-\lambda t}\min(2ht,Y)\,dt+N e^{-\lambda sN}
+=Y\,\frac{1-e^{-x}}x+Ne^{-\ell s}.
+\]
+Now $\eps\le\kappa^2/24$, because $\ell\le h$, so $x\le\ell(1+\eps)\Kb/2hN\le1$, and therefore
+$(1-e^{-x})/x\le1-x/3$. With \eqref{eq:area} and \eqref{eq:smallarea}, and $e^{-\ell s}=\eps$,
+\[
+\Kb-N\eps\le(1+\eps)\Kb-\frac{Yx}3+N\eps,\qquad\text{that is}\qquad\frac{Yx}3\le\eps\Kb+2N\eps\le3N\eps .
+\]
+But $Yx/3=\ell Y^2/6hN\ge\ell\kappa^2N/6h=4N\eps$. This is a contradiction.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\fill[red!18] (0,0) -- (0,3.4) -- (2,3.4) -- cycle;
+\fill[green!30] (2,3.0) rectangle (10,3.4);
+\draw[->] (0,0) -- (10.6,0) node[right] {$t$};
+\draw[->] (0,0) -- (0,4.2) node[above] {$K(t)$};
+\draw[thick] (0,0) -- (2,3.4) -- (10,3.4);
+\draw[dashed] (0,3.0) -- (10,3.0);
+\draw[thick,blue] plot[smooth] coordinates {(0,0) (0.7,0.9) (1.6,2.1) (2.8,2.9) (4,3.25) (5.5,3.1) (7,3.2) (8.5,3.05) (10,3.15)};
+\node[left] at (0,3.0) {$\bar K$};
+\node[left] at (0,3.45) {$(1+\varepsilon)\bar K$};
+\node[red!60!black,font=\footnotesize] at (0.55,2.55) {lost};
+\node[font=\footnotesize] at (6,3.65) {the most that can be won back};
+\node[font=\footnotesize,right] at (1.3,1.2) {$K(t)\le 2ht$};
+\end{tikzpicture}
+\caption{The contradiction in the proof of \cref{thm:main}. A curve which starts at $0$ and never passes $(1+\varepsilon)\Kb$ loses the red triangle at the start. To have the weighted average the area identity demands it would have to win this back in the thin green strip, which is too little.}\label{fig:deficit}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.75\linewidth]{figs/split.pdf}
+\caption{The factor $P_\lambda(\omega)$ with which a pair of levels at distance $\omega$ enters the area, cut into the
+part of the near pairs and the part of the far pairs, for $\lambda=0.5$ and $\Delta=1.5$.}\label{fig:split}
+\end{figure}
+
+The theorem uses nothing about where the matrix comes from. What must be small is $R$, and it is small when levels
+repel. If the distances $N|E_a-E_b|$ have a density which vanishes at $0$ like $s^\alpha$ with $\alpha>0$, then $R$ is
+$o(\ell)$ as $\ell\to0$, and \eqref{eq:cond} holds for $\delta=\ell^{1/6}$ and small $\ell$. If the density does not
+vanish at $0$, as for independent levels, $R$ is proportional to $\ell$ and the area in \eqref{eq:area} need not be
+small; we see in \cref{sec:numerics} that there is then no peak.

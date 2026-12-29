@@ -1,0 +1,133 @@
+\begin{abstract}
+Krylov complexity is the mean position of an evolving state on its Lanczos chain. In chaotic systems it is seen to
+rise through a peak before it settles, and the peak was proposed as a sign of quantum chaos. We prove that the curve
+rises above its long time average whenever the Hamiltonian has bounded norm, the start state is spread over many
+levels and pairs of nearly equal levels carry little weight. This gives the peak for the thermofield double of
+invariant random matrix ensembles, of Wigner matrices under moment conditions, of random band matrices of width at
+least $N^{1/2+c}$ and of any bounded Hamiltonian after Gaussian noise is added, and for states in a window of
+energies of random graphs whose mean degree grows like a power of $N$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Take a state $\psi$ and a Hamiltonian $H$, and build the orthonormal basis $\psi_0,\psi_1,\dots$ from
+$\psi,H\psi,H^2\psi,\dots$. In this basis $H$ is a tridiagonal matrix, a hopping model on a half line with the state
+starting at its end. The mean position $K(t)$ of $e^{-itH}\psi$ on this chain is its Krylov complexity, or spread
+complexity \cite{PCASA,BCMW}. It has been studied as a measure of how fast quantum states become complicated, and
+compared with the length of the wormhole in two dimensional gravity \cite{Susskind,RSSS}.
+
+Balasubramanian, Caputa, Mag\'an and Wu computed $K(t)$ numerically and found that for chaotic Hamiltonians and the thermofield double state $K(t)$
+rises almost linearly, passes through a peak and then comes down to a plateau, while for integrable ones there is no
+peak, and they proposed the peak as a signature of chaos \cite{BCMW}. It has since been seen in many models and
+related to the statistics of the levels \cite{EJX,BDM}. What we prove is that the curve rises above its long time
+average. Our hypothesis is a sufficient condition for that and not a test for chaos: equally spaced levels satisfy
+it and give a periodic curve, and a peak can also come from an uneven density of levels, in which case it goes
+away when the spectrum is unfolded \cite{EHJP}. For large matrices the evidence is numerical, and analytic
+formulae rest on an assumption about the Krylov basis \cite{BDM}. Exact results are known for three levels
+\cite{Nandy}. The difficulty is that $K(t)$ involves the Lanczos vectors of a large random matrix. The classical
+bounds of Guarneri \cite{Guar}, Combes \cite{Comb} and Last \cite{Last} need no such control, but they bound the growth
+of $K$ from below and do not say that it ever exceeds its long time average $\Kb$. The new step is to compare the two:
+for every $\lambda>0$,
+\[
+\lambda\int_0^\infty e^{-\lambda t}K(t)\,dt-\Kb=\sum_{a\ne b}c_ac_b\,n_{ab}\,\frac{\lambda^2}{\lambda^2+(E_a-E_b)^2},
+\]
+where $E_a$ are the eigenvalues, $c_a^2$ the weights of $\psi$ on them and $n_{ab}$ the matrix elements of the
+position on the chain between eigenvectors. The terms with $E_a$ far from $E_b$ can be bounded without knowing the
+Lanczos vectors, so only the levels which are close to one another are left. \Cref{fig:wave} shows the rise and fall
+for one random matrix.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.8\linewidth]{figs/wave.pdf}
+\caption{One matrix of the Gaussian unitary ensemble of size $N=300$, equal weights on all eigenvectors. Colour: the
+square root of the probability to be at site $n$ at time $t$. Line: its mean $K(t)$. The front reaches the end of the
+chain near $t=N$; the mean goes above its final value $N/2$ and comes back.}\label{fig:wave}
+\end{figure}
+
+\subsection{The result}
+
+Let $H$ be Hermitian with norm at most $h$, let $N$ be its size, let $\Kb$ be the long time average of $K$, and
+suppose that the start state is spread, $\Kb\ge\kappa N$. Put
+\[
+R(\ell,\delta)=\sum_{a\ne b,\ N|E_a-E_b|<2\delta}c_ac_b\,\frac{\ell^2}{\ell^2+N^2(E_a-E_b)^2},
+\]
+where $c_a^2$ is the weight of $\psi$ on the eigenvalue $E_a$: it counts the pairs of levels closer than $2\delta$
+mean spacings. \Cref{thm:main} says that if for some $\ell\le h$ and $\delta$
+\[
+2\gamma h\,\frac{\ell^2}{\delta^3}+R(\ell,\delta)\le\frac{\ell\kappa^2}{24h},\qquad\gamma<1.31,
+\]
+then $K(t)\ge(1+\eps)\Kb$ at some time $t\le sN$, with $\eps=\ell\kappa^2/24h$ and an explicit $s$. There is no
+randomness in this statement and no limit. For random Hamiltonians, the condition is satisfied with high probability
+when the density of close pairs of levels vanishes at distance zero (\cref{thm:random}). For eigenvalues with the joint
+density of a $\beta$-ensemble, $\beta\ge1$, in a potential of polynomial growth this follows from one integration by
+parts, at every size and everywhere in the spectrum (\cref{lem:repulsion}). For $\beta<1$ the same identity, together with the
+optimal local law of Bourgade, Mody and Pain, gives it when the potential is analytic with one cut
+(\cref{cor:allbeta}). More generally, universality of the local statistics implies the peak for the thermofield double
+(\cref{thm:universal}): no estimate finer than the pair correlation of random matrix theory is used. So the peak holds for
+real symmetric Wigner matrices with ten moments, random signs included, and for Hermitian sub-Gaussian ones
+(\cref{thm:wigner}). For real Wigner matrices with
+sub-Gaussian or symmetric entries the peak is there also for the state which starts in one basis vector
+(\cref{thm:basis}), and, when all moments are finite, for every start vector which does not depend on the matrix
+(\cref{thm:anyvector}). This last statement holds for Hermitian sub-Gaussian matrices too. It holds for random band matrices of width
+$W\ge N^{1/2+c}$, the range in which their eigenvectors are now known to be extended (\cref{cor:band}). For a state
+confined to a window of energies a count of close pairs inside the window is all that is needed
+(\cref{thm:window}), and this gives the peak for sparse random graphs of mean degree at least a power of $N$
+(\cref{cor:sparse}). So the peak holds for the orthogonal,
+unitary and symplectic invariant ensembles, with the thermofield double at every temperature, the maximally entangled
+state or a random state, whether or not the potential is convex (\cref{cor:invariant}). The thermofield double also has the
+peak for any bounded Hamiltonian to which orthogonal, unitary or symplectic Gaussian noise of a fixed strength has
+been added (\cref{cor:noise}).
+The peak also survives in a list of levels from which lines are missing, with small
+errors and a few false lines at independent random points (\cref{thm:defects}), so it can be looked for in measured resonances. In
+\cref{sec:nuclear} we compute it from measured neutron resonances of heavy nuclei. Growth which is merely linear for a long time needs no repulsion, and
+\cref{sec:growth} gives explicit forms of the classical bound for it.
+
+The constants are far from sharp. For the three Gaussian ensembles the peaks seen numerically are $13.5$, $22$ and $30$ per cent above the plateau
+(\cref{sec:numerics}), and $\eps$ is much smaller. What the theorem gives is that the peak is there, at a time of
+order $N$, with a height which does not go to zero as $N$ grows.
+
+\Cref{fig:map} shows how the statements depend on one another.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[box/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,font=\footnotesize,text width=3.4cm},>=stealth]
+\node[box,text width=4.2cm] (area) at (0,0) {area identity, and the\\spread of the state\\\cref{thm:main}};
+\node[box,text width=4.6cm] (rand) at (0,-1.9) {close pairs of levels\\carry little weight\\\cref{thm:random,lem:weak}};
+\node[box] (rep) at (-4.6,-4.1) {integration\\by parts\\\cref{cor:invariant,cor:allbeta}};
+\node[box] (noise) at (0,-4.1) {Gaussian noise\\\cref{cor:noise}};
+\node[box] (univ) at (4.6,-4.1) {universality\\\cref{thm:universal}};
+\node[box] (any) at (-4.6,-6.4) {every start vector\\\cref{thm:anyvector}};
+\node[box] (basis) at (0,-6.4) {one basis vector\\\cref{thm:basis}};
+\node[box] (wig) at (4.6,-6.4) {thermofield double\\of Wigner matrices\\\cref{thm:wigner}};
+\draw[->] (area) -- (rand);
+\draw[->] (rand) -- (rep);
+\draw[->] (rand) -- (noise);
+\draw[->] (rand) -- (univ);
+\draw[->] (univ) -- (wig);
+\draw[->] (univ.south) -- (basis.north);
+\draw[->] (univ.south) -- (any.north);
+\end{tikzpicture}
+\caption{How the results follow from one another. Each arrow is a proof which uses the statement above it.}\label{fig:map}
+\end{figure}
+
+\subsection{Why}
+
+Three facts are used. First, $K(t)$ is a constant plus cosines, so it is even in $t$, and the area between $K$ and its
+average, weighted by $e^{-\lambda t}$, is a sum over pairs of levels in which a pair at distance $\omega$ enters with
+the factor $\lambda^2/(\lambda^2+\omega^2)$. If no two levels were close this would be of order $\lambda^2$. Second, for
+pairs which are not close the sum is controlled by the commutator of $H$ with the position on the chain, whose norm is
+at most $2h$ whatever the size of the matrix. Third, $K(0)=0$ and $|K'(t)|\le2h$. A curve which starts at zero, rises
+no faster than a line and stays below its final value $\Kb$ misses an area proportional to $\lambda$, which is more
+than the pairs can supply.
+
+The same bookkeeping applies to the probability of return $|\langle\psi,e^{-itH}\psi\rangle|^2$. It starts above its
+average, and the excess is given back in the dip known as the correlation hole, which has long served to detect level
+correlations in molecular spectra \cite{LLJP}. The Krylov curve starts below its average, and its counterpart of the
+hole is the peak.
+
+\subsection{Relation to other work}
+
+Analytic accounts of the peak so far rest on approximations: an effective description of the Lanczos coefficients
+\cite{EJX}, or the replacement of the Krylov basis of a chaotic spectrum by that of an equally spaced one, which
+expresses $K$ through the level spacing distributions \cite{BDM}. The latter also records the identity that the
+contributions of all pairs add up to zero at $t=0$. Neither bounds the error of its replacement, so neither shows that there is a
+peak. The argument here needs no description of the basis at all.

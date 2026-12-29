@@ -1,0 +1,182 @@
+\section{Numerical illustrations}\label{sec:numerics}
+
+In all figures $K$ is computed from the eigenvalues and the weights by \eqref{eq:cos}. Averages are over $12$ samples
+unless the caption gives another number.
+
+\Cref{fig:ensembles} compares the three Gaussian ensembles with independent levels of the same density, all for the
+maximally entangled state. The peaks are $13.5$, $22$ and $30$ per cent above the plateau for the orthogonal, unitary and
+symplectic ensembles: the stronger the repulsion, the higher the peak. With independent levels there is none.
+\Cref{fig:temperatures} shows the thermofield double: the plateau moves down as the temperature drops, and the peak
+stays near $20$ per cent above it. In \cref{fig:sizes} the height does not depend on the size, in agreement with \cref{thm:random}, which bounds it from below.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.75\linewidth]{figs/ensembles.pdf}
+\caption{$K(t)/N$ for $N=300$, equal weights. The dotted line is the plateau $\frac12$.}\label{fig:ensembles}
+\end{figure}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.75\linewidth]{figs/temperatures.pdf}
+\caption{The thermofield double in the unitary ensemble at four inverse temperatures, $N=300$. Dotted: the long time
+averages.}\label{fig:temperatures}
+\end{figure}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.75\linewidth]{figs/sizes.pdf}
+\caption{The height of the peak over the plateau against the size, equal weights. The averages are over $64$, $32$, $16$, $8$ and $8$ samples, from the
+smallest size to the largest.}\label{fig:sizes}
+\end{figure}
+
+One matrix is enough (\cref{fig:one}): the peak is not an effect of averaging. After it the curve fluctuates about its
+average, and it goes above it again many times; the theorem is about the first time of order $N$.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.75\linewidth]{figs/one_matrix.pdf}
+\caption{A single matrix of the unitary ensemble, $N=400$, equal weights, up to $t=12N$.}\label{fig:one}
+\end{figure}
+
+The two quantities on which the proof turns can be seen directly. \Cref{fig:area} shows the area $A(\lambda)$: with
+repulsion it is much smaller than $\lambda$, with independent levels it is proportional to $\lambda$.
+\Cref{fig:pairs} shows the density of pairs of levels at a given distance.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.75\linewidth]{figs/area.pdf}
+\caption{$-A(\lambda)/N$ against $\ell=\lambda N$, $N=200$, $60$ samples. The guides have slopes $1$ and
+$2$.}\label{fig:area}
+\end{figure}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.75\linewidth]{figs/pairs.pdf}
+\caption{Density of pairs of levels with $N|E_a-E_b|=s$, per level and per unit of $s$, for $N=200$, $400$ samples.}\label{fig:pairs}
+\end{figure}
+
+The theorem applies to any Hamiltonian whose spectrum passes the test. \Cref{fig:syk} shows the Sachdev--Ye--Kitaev
+model \cite{MS} with four fermion couplings, one parity sector, each level of a Kramers pair counted once. With $16$,
+$14$ and $12$ Majoranas its spectrum is in the class of the orthogonal, unitary and symplectic ensembles
+\cite{GV}, and the peaks are $13.5$, $25$ and $32$ per cent high, close to the values for those ensembles.
+\Cref{fig:signs} shows matrices whose entries are random signs, with the state spread over the middle half of the
+levels.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.75\linewidth]{figs/syk.pdf}
+\caption{The Sachdev--Ye--Kitaev model, maximally entangled state of one parity sector. Time is in units of $4d$ over
+the width of the spectrum.}\label{fig:syk}
+\end{figure}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.75\linewidth]{figs/signs.pdf}
+\caption{Real symmetric matrices with entries $\pm1$ off the diagonal and $\pm\sqrt2$ on it, scaled; equal weights on the levels of the middle
+half.}\label{fig:signs}
+\end{figure}
+
+Finally, chaos is not needed, only the absence of close pairs. \Cref{fig:lattice} starts from equally spaced levels and
+moves each at random. As long as neighbours cannot come close there is a high peak; on the exact lattice the curve
+returns to zero again and again. Independent points with no repulsion give no peak.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.75\linewidth]{figs/lattice.pdf}
+\caption{Equally spaced levels in $[-2,2]$, each moved by a uniform random amount, $N=300$.
+The moved lattices are averaged over $6$ samples.}\label{fig:lattice}
+\end{figure}
+
+\Cref{cor:invariant} does not ask the potential to be convex. \Cref{fig:well} takes $V(x)=x^4/4-3x^2/2$, for which the
+levels fill two separate intervals. The peak is there for all three symmetry classes.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.75\linewidth]{figs/double_well.pdf}
+\caption{A potential with two wells, $N=100$, equal weights, mean of $30$ spectra drawn by Monte Carlo. Inset: the
+levels for $\beta=2$.}\label{fig:well}
+\end{figure}
+
+\subsection{The inequalities of the proof}\label{sec:tests}
+We tested each bound of the proof on matrices. In sixty chains, with levels from the unitary ensemble, independent,
+equally spaced or in two tight clusters, and with even and uneven weights, the far part of \cref{lem:far} was at most
+$0.066$ times its bound, and the average of \cref{lem:spread} at least four times its lower bound.
+\Cref{fig:far} shows one matrix. The identity behind \cref{lem:repulsion} holds within the sampling error for
+$\beta=1,2,4$ and up to twelve points. \Cref{fig:count} shows the number of close pairs against the bound of that lemma:
+it is below a tenth of the bound.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.75\linewidth]{figs/far_bound.pdf}
+\caption{The part of the area coming from pairs further apart than $\delta$ mean spacings, and the bound of
+\cref{lem:far}. Unitary ensemble, $N=300$, $\lambda N=0.25$. One matrix.}\label{fig:far}
+\end{figure}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.75\linewidth]{figs/count.pdf}
+\caption{Ordered pairs of eigenvalues closer than $s/N$, per eigenvalue, for the Gaussian ensembles with $N=100$
+(points, $1500$ samples) and the bound of \cref{lem:repulsion} (lines; $r=0.9$ for $\beta=1$, the identity for
+$\beta=2,4$).}\label{fig:count}
+\end{figure}
+
+The number $\delta$ in \cref{thm:main} is free, and for the unitary ensemble it need not be small.
+\Cref{fig:condition} shows the two sides of \eqref{eq:cond} for one matrix of size $300$. With $\delta=\ell^{1/6}$ the
+condition holds only for $\ell$ below $1.5\cdot10^{-5}$. With the best $\delta$, which is $5.3$, it holds up to
+$\ell=0.024$, and the theorem then gives a height $\eps=2.4\cdot10^{-4}$ within time $350N$. The curve itself is $23$ per
+cent above its average at time $0.73N$. So the theorem certifies the peak and is far from measuring it.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.75\linewidth]{figs/condition.pdf}
+\caption{The two sides of the condition \eqref{eq:cond} against $\ell$, for $\delta=\ell^{1/6}$ and for the best
+$\delta$. The theorem applies to the left of the vertical line. One matrix of the unitary ensemble, $N=300$.}\label{fig:condition}
+\end{figure}
+
+\subsection{Seeing it in an experiment}\label{sec:experiment}
+
+The curve is a function of the levels and of the weights of the start state only. So it can be computed from a measured
+spectrum, for example the resonances of a microwave cavity or the lines of a heavy atom or molecule, with the line
+strengths as weights. \Cref{thm:main} then gives a test: list the close pairs, evaluate $R$, and see whether the curve
+computed from the data passes above its average. Levels which the measurement misses change the weights of those
+which remain, and \cref{thm:defects} says what an incomplete or inaccurate list still shows.
+
+In a programmable simulator one can measure the return amplitude $\langle\psi,e^{-itH}\psi\rangle$ with its phase, by
+letting a control qubit switch the evolution on and interfering the two branches. Its derivatives at $t=0$ are the
+moments of the spectral measure, which fix the chain and with it $K(t)$. Taking high derivatives of noisy data is badly
+conditioned, so in practice one would fit the frequencies and the weights first. The return probability
+$|\langle\psi,e^{-itH}\psi\rangle|^2$ is not enough: it only knows the differences of the levels, and different spectra
+can have the same differences. What has to be resolved are times of the order of the inverse level spacing, as for the
+correlation hole \cite{LLJP}.
+
+\subsection{Measured nuclear levels}\label{sec:nuclear}
+
+Neutron resonances give long lists of measured levels of one spin and parity, and their spacings agree with random
+matrix predictions \cite{HPB}. We read the $s$ wave resonances of fourteen even target nuclei from the evaluated
+library ENDF/B-VIII.0 \cite{ENDF}. Seven of the lists have at least $100$ of them, those of $^{166}$Er, $^{168}$Er,
+$^{182}$W, $^{184}$W, $^{186}$W, $^{232}$Th and $^{238}$U, and we take the lowest $100$ levels of each. Five more have
+between $40$ and $99$, and the last two, of $^{154}$Sm and $^{178}$Hf, fewer than $40$. Each list is
+unfolded by a quadratic fit of its counting function, so that the mean spacing is one, and all levels get the same
+weight. The height of the peak is the largest value of $K(t)/\Kb-1$ after $K$ has been averaged over times within a
+factor $1.29$ of $t$. The same steps were applied to $200$ lists of $100$ levels from the middle of the spectrum of
+random real symmetric Gaussian matrices and to $200$ lists of independent uniform points.
+
+Five of the nuclei give heights from $0.13$ to $0.18$ (\cref{fig:nuclear}). Nine tenths of the random matrix lists
+give a height between $0.10$ and $0.20$, and nine tenths of the independent lists one between $-0.02$ and $0.07$. The
+other two, $^{182}$W and $^{186}$W, give $0.06$ and $0.07$. These are also the two lists whose mean ratio of
+neighbouring spacings is low, $0.46$, against $0.53$ for real symmetric random matrices and $0.39$ for independent
+levels \cite{ABGR}. Removing a tenth of the levels of a random matrix list at random hardly lowers its peak, to
+$0.14$ on average, so missed levels alone are unlikely to be the cause.
+Removing levels also lowers the ratio only slowly: with a tenth, a fifth and three tenths of them removed at random
+it is $0.52$, $0.51$ and $0.50$ on average, and then $4$, $10$ and $14$ per cent of the lists fall to $0.464$ or below, the ratio of the $^{182}$W list. Levels of the other parity taken for $s$ wave
+ones are a possible cause, which we have not tested. With a linear fit or no unfolding the seven heights move by at
+most $0.005$, except for $^{168}$Er, where the height is $0.11$ and not $0.14$.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{figs/nuclear.pdf}
+\caption{Measured $s$ wave neutron resonance levels, equal weights. Left: $K(t)/\Kb$, averaged over times as in the
+text, for the lowest $100$ levels of seven nuclei, their mean, and the means over random matrix lists and independent
+lists. Right: the height of the peak against the mean ratio of neighbouring spacings. Open circles are the whole
+lists of five further nuclei with $40$ to $99$ levels, and the bands, which are for $100$ levels, apply to them only
+roughly. Dotted lines mark the ratio for random matrices and for independent levels.}\label{fig:nuclear}
+\end{figure}
+
+A\phantomsection\label{nt:nuclear} neutron of low energy does not give the compound levels equal weights. The state it prepares has weight
+proportional to $\Gamma_a/\sqrt{E_a}$ on the level of energy $E_a$ and neutron width $\Gamma_a$. With these weights
+$^{166}$Er, $^{168}$Er, $^{232}$Th and $^{238}$U give heights $0.10$, $0.10$, $0.12$ and $0.07$. Random matrix lists
+with Porter and Thomas weights give $0.14$ on average, nine tenths of them between $0.07$ and $0.22$, and independent
+levels with the same weights $0.05$, between $-0.01$ and $0.12$. The ranges overlap, so one list of this length does
+not decide, and $^{238}$U is at the bottom of the random matrix range. The three tungsten files store their
+resonances in a form from which we did not read the widths, so the two low lists are not part of this test.
+
+These numbers are not an independent test of random matrix theory. The evaluations are fits to cross sections, and
+the parity given to a weak resonance in them rests partly on its width and on statistical expectations. They show that
+the curve can be computed from measured levels and weights, and that it has the height which random matrices give
+when the list has their spacing statistics.

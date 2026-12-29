@@ -1,0 +1,146 @@
+\section{Linear growth before the peak}\label{sec:growth}
+
+Growth which stays linear for a time of the order of the inverse level spacing needs much less than the peak does.
+In the Krylov basis $H$ is a chain on the half line, and for such chains linear spreading from a spectrum with bounded
+density is a classical fact of spectral theory: it is the simplest case of the bound of Guarneri \cite{Guar} and
+Combes \cite{Comb}, in the general form given by Last \cite{Last}. We give it here with explicit constants.
+\phantomsection\label{nt:growth}In this section $H$ is bounded, $f_0,f_1,\dots$ is any orthonormal basis of the
+cyclic space of $\psi$, and $\Nn_f=\sum_kk\,|f_k\rangle\langle f_k|$. So $\langle\psi_t,\Nn_f\psi_t\rangle$, with
+$\psi_t=e^{-itH}\psi$, is $K(t)$ when the basis is the Krylov basis. Let $\mu$ be the spectral measure of $\psi$, let
+$w$ be the density of its absolutely continuous part, and let $w^*$ be the decreasing rearrangement of $w$ on
+$(0,\infty)$.
+
+\begin{theorem}\label{thm:slope}
+For every $T>0$,
+\[
+\frac1T\int_0^T\langle\psi_t,\Nn_f\psi_t\rangle\,dt\ \ge\ \frac{T}{2\pi}\int_0^\infty r\,w^*(r)\,dr-\frac12 .
+\]
+In particular, if $\mu$ has a bounded density $w$, the left side is at least $T/(4\pi\|w\|_\infty)-1/2$.
+\end{theorem}
+
+\begin{proof}
+\phantomsection\label{nt:averaged}Let $\rho_T=T^{-1}\int_0^T|\psi_t\rangle\langle\psi_t|\,dt$ with eigenvalues $\zeta_1\ge\zeta_2\ge\cdots$. It is
+$JJ^*$ for the map $J\eta=T^{-1/2}\int_0^T\eta(t)\psi_t\,dt$ on $L^2(0,T)$. Take orthonormal $\eta_j$ with
+$J^*J\eta_j=\zeta_j\eta_j$, and put $\hat\eta_j(E)=\int_0^T\eta_j(t)e^{-itE}\,dt$ and
+$\nu_L=T^{-1}\sum_{j\le L}|\hat\eta_j|^2$. Then $\sum_{j\le L}\zeta_j=\int\nu_L\,d\mu$. Bessel's inequality for the
+functions $\eta_j$ gives $0\le\nu_L\le1$, and Plancherel's theorem gives $\int\nu_L(E)\,dE=2\pi L/T$. A function
+between $0$ and $1$ with integral $r$ cannot collect more from $w$ than $\int_0^rw^*$, and it collects at most the
+whole singular part. Hence
+\[
+\sum_{j\le L}\zeta_j\ \le\ 1-\Omega\Big(\frac{2\pi L}T\Big),\qquad \Omega(r)=\int_r^\infty w^*(s)\,ds .
+\]
+The weights which $\rho_T$ gives to $f_0,\dots,f_{L-1}$ sum to at most $\sum_{j\le L}\zeta_j$. So
+\[
+\operatorname{Tr}\rho_T\Nn_f=\sum_{L\ge1}\Big(1-\sum_{k<L}\langle f_k,\rho_Tf_k\rangle\Big)\ \ge\
+\sum_{L\ge1}\Omega\Big(\frac{2\pi L}T\Big)\ \ge\ \frac T{2\pi}\int_0^\infty\Omega(r)\,dr-\frac{\Omega(0)}2 ,
+\]
+the last step because $\Omega$ is convex, so that the trapezoidal sum is at least the integral. Finally
+$\int_0^\infty\Omega=\int_0^\infty s\,w^*(s)\,ds$ and $\Omega(0)\le1$. For the second statement, $w^*\le\|w\|_\infty$
+and $\int w^*=1$, so $\int s\,w^*(s)\,ds\ge1/(2\|w\|_\infty)$.
+\end{proof}
+
+The estimate of the eigenvalue sums is the argument of Berezin \cite{Ber} and of Li and Yau \cite{LY}. The step which
+compares the weights of $f_0,\dots,f_{L-1}$ with the eigenvalues is an equality in the eigenbasis of $\rho_T$, and in
+the examples we computed the mean index in that basis lies less than $0.2$ above the bound (\cref{fig:growth}(a)). For
+the Krylov basis itself there is room: for the semicircle density $K$ grows about $\pi$ times faster than the first bound of the theorem
+requires, and for a flat density about $\pi^2/4$ times.
+
+For finitely many levels the role of the density is played by the large sieve.
+
+\begin{proposition}\label{prop:sieve}
+\phantomsection\label{nt:sieve}Suppose that the levels have weights $c_a^2\le c_{\max}^2$ and that any two of them differ by at least $d_{\min}>0$.
+Then for every $T>0$
+\[
+\frac1T\int_0^T\langle\psi_t,\Nn_f\psi_t\rangle\,dt\ \ge\ \frac1{2q}-\frac12,\qquad
+q=c_{\max}^2\Big(1+\frac{2\pi}{d_{\min}T}\Big).
+\]
+\end{proposition}
+
+\begin{proof}
+For a vector $\mathbf u=\sum_au_ae_a$ we have
+$\langle\mathbf u,\rho_T\mathbf u\rangle=T^{-1}\int_0^T\big|\sum_ac_a\bar u_ae^{-itE_a}\big|^2dt$, and by the inequality of
+Montgomery and Vaughan \cite{MV} this is at most $(1+2\pi/d_{\min}T)\sum_ac_a^2|u_a|^2$. So $\rho_T\le q$, every
+basis vector has weight at most $q$, and the sum over $L$ in the last proof is at least
+$\sum_{L\ge1}(1-Lq)_+\ge1/(2q)-1/2$.
+\end{proof}
+
+For equal weights and $T$ large the right side tends to $(d-1)/2$, which is the long time average when the levels are
+distinct. So the bound follows the whole rise to the plateau for a rigid spectrum (\cref{fig:growth}(b)). It says
+little when two levels happen to be very close.
+
+The same proof covers a spectrum which is singular and fractal. If $\mu(I)\le C|I|^\alpha$ for all short intervals
+$I$, Strichartz's theorem \cite{Str} takes the place of the inequality of Montgomery and Vaughan and gives
+$\rho_T\le C'T^{-\alpha}$ for $T\ge1$. So the mean index grows at least like $T^\alpha$ \cite{Last}, and the growth
+exponent of the complexity is at least the Hölder exponent of the spectral measure.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figs/growth.pdf}
+\caption{Exact window averages of the mean index against the two bounds. (a) Chains with semicircle and flat spectral
+density: the Krylov basis (full lines), the smallest value over all bases (dots) and the bound of \cref{thm:slope}
+(dashed). (b) Sixty levels with equal weights in the Krylov basis (full lines) and the bound of \cref{prop:sieve}
+(dashed, set to zero where negative). The smaller the smallest gap, the later the bound rises.}\label{fig:growth}
+\end{figure}
+
+Close levels are covered by the return probability, through the effective dimension which is used to show that
+isolated systems equilibrate \cite{SF}. Put
+\begin{equation}\label{eq:purity}
+\Pi_\lambda=\sum_{a,b}c_a^2c_b^2P_\lambda(E_a-E_b)=\lambda\int_0^\infty e^{-\lambda s}
+\big|\langle\psi,e^{-isH}\psi\rangle\big|^2\,ds .
+\end{equation}
+
+\begin{theorem}\label{thm:growth}
+For a finite spectrum and every $\lambda>0$,
+\[
+\lambda\int_0^\infty e^{-\lambda t}\langle\psi_t,\Nn_f\psi_t\rangle\,dt\ \ge\ \frac{4}{9\,\Pi_\lambda}-\frac12 .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\rho=\lambda\int_0^\infty e^{-\lambda t}\,|\psi_t\rangle\langle\psi_t|\,dt$. In the eigenbasis
+$\rho_{ab}=c_ac_b\,\lambda/(\lambda+i(E_a-E_b))$, so $\operatorname{Tr}\rho^2=\Pi_\lambda$. Let
+$p_k=\langle f_k,\rho f_k\rangle$. Then $p_k\ge0$, $\sum_kp_k=1$, $\sum_kp_k^2\le\operatorname{Tr}\rho^2$, and the
+left side of the theorem is $\sum_kkp_k$. For every $y>0$, by the Cauchy--Schwarz inequality,
+\[
+\sum_k\big(k+\tfrac12-y\big)p_k\ \ge\ -\sum_k\big(y-k-\tfrac12\big)_+p_k
+\ \ge\ -\Big(\sum_{k\ge0}\big(y-k-\tfrac12\big)_+^2\Big)^{1/2}\Pi_\lambda^{1/2}\ \ge\
+-\Big(\frac{y^3\Pi_\lambda}{3}\Big)^{1/2},
+\]
+the last step because the midpoint rule does not exceed the integral of a convex function. Take $y=4/(3\Pi_\lambda)$.
+\end{proof}
+
+The bound is not only about an average. Let $T_\lambda$ be a random time of density $\lambda e^{-\lambda t}$.
+
+\begin{corollary}\label{cor:mosttimes}
+For every integer $j\ge1$ the probability that $K(T_\lambda)<j/2$ is at most $2\sqrt{j\,\Pi_\lambda}$.
+\end{corollary}
+
+\begin{proof}
+Let $\Theta(t)$ be the weight which $\psi_t$ gives to the first $j$ Krylov vectors. Since $K(t)\ge j(1-\Theta(t))$,
+the event $K(T_\lambda)<j/2$ forces $\Theta(T_\lambda)>1/2$. By Markov's inequality its probability is at most
+$2\,\E\,\Theta(T_\lambda)$. Now $\E\,\Theta(T_\lambda)$ is the sum of the first $j$ weights of $\rho$ in the Krylov
+basis, which is at most $\sqrt{j\,\Pi_\lambda}$.
+\end{proof}
+
+So if $\Pi_\lambda\le C\lambda$, then $K(t)\ge\eps^2/(2C\lambda)-1/2$ except for a set of times of probability at most
+$2\eps$, whenever $\eps>0$ and $\eps^2\ge C\lambda$. Some exceptions must be allowed, since the state may come back
+close to itself at special times.
+
+\begin{corollary}\label{cor:growthrandom}
+Take equal weights and random levels $x_1,\dots,x_N$ with
+$\E\,\#\{(i,j):i\ne j,\ |x_i-x_j|\le\ell\}\le C_WN^2\max(\ell,1/N)$ for all $\ell>0$. Then for $\lambda\ge1/N$
+\[
+\E\,\lambda\int_0^\infty e^{-\lambda t}K(t)\,dt\ \ge\ \frac{4}{9C\lambda}-\frac12,\qquad C=1+C_W(1+\tfrac\pi2).
+\]
+\end{corollary}
+
+\begin{proof}
+Here $\Pi_\lambda=1/N+N^{-2}\sum_{i\ne j}P_\lambda(x_i-x_j)$. Writing $P_\lambda$ as the integral of its derivative and
+using the assumption, $\E\sum_{i\ne j}P_\lambda(x_i-x_j)\le C_WN^2\int_0^\infty(\ell+1/N)\,|P_\lambda'(\ell)|\,d\ell
+=C_WN^2(\pi\lambda/2+1/N)$. So $\E\,\Pi_\lambda\le C\lambda$, and $\E\,(1/\Pi_\lambda)\ge1/\E\,\Pi_\lambda$.
+\end{proof}
+
+Independent levels with a bounded density satisfy the hypothesis of \cref{cor:growthrandom}, and the curves computed
+for them in \cref{sec:numerics} have no peak. So linear growth up to the inverse level spacing is no sign of chaos,
+and it is the peak which asks for repulsion. There is also a use in an experiment: the return probability, which needs
+no Lanczos step, does not determine $K$, but by \eqref{eq:purity} it bounds its average from below.

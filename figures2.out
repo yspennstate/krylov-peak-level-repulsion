@@ -1,0 +1,10 @@
+f7 SYK 12 levels 16 peak tau=0.675 K/d=0.6167 excess=0.316
+f7 SYK 14 levels 64 peak tau=0.700 K/d=0.6133 excess=0.246
+f7 SYK 16 levels 128 peak tau=0.688 K/d=0.5630 excess=0.135
+f8 jitter 0.0 peak tau=3.925 K/N=0.7837 excess=0.573
+f8 jitter 0.5 peak tau=0.738 K/N=0.7282 excess=0.461
+f8 jitter 1.0 peak tau=0.625 K/N=0.6262 excess=0.257
+f9 signs 100 peak tau=0.638 K/n=0.5778 excess=0.167
+f9 signs 200 peak tau=0.650 K/n=0.5855 excess=0.177
+f9 signs 400 peak tau=0.638 K/n=0.5799 excess=0.163
+done

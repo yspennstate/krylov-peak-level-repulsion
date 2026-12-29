@@ -1,0 +1,10 @@
+(1) largest ratio over 3000 point sets: 3.030
+(2) N= 16 A=zero       count/s^(4/3): s=0.25 0.182, s=1 0.413
+(2) N= 16 A=two levels count/s^(4/3): s=0.25 0.086, s=1 0.214
+(2) N= 16 A=ladder     count/s^(4/3): s=0.25 0.010, s=1 0.024
+(2) N= 64 A=zero       count/s^(4/3): s=0.25 0.195, s=1 0.431
+(2) N= 64 A=two levels count/s^(4/3): s=0.25 0.098, s=1 0.231
+(2) N= 64 A=ladder     count/s^(4/3): s=0.25 0.016, s=1 0.037
+(2) N=200 A=zero       count/s^(4/3): s=0.25 0.190, s=1 0.433
+(2) N=200 A=two levels count/s^(4/3): s=0.25 0.103, s=1 0.235
+(2) N=200 A=ladder     count/s^(4/3): s=0.25 0.017, s=1 0.040
