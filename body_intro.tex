@@ -22,12 +22,13 @@ peak, and they proposed the peak as a signature of chaos \cite{BCMW}. It has sin
 related to the statistics of the levels \cite{EJX,BDM}. What we prove is that the curve rises above its long time
 average. Our hypothesis is a sufficient condition for that and not a test for chaos: equally spaced levels satisfy
 it and give a periodic curve, and a peak can also come from an uneven density of levels, in which case it goes
-away when the spectrum is unfolded \cite{EHJP}. For large matrices the evidence is numerical, and analytic
-formulae rest on an assumption about the Krylov basis \cite{BDM}. Exact results are known for three levels
-\cite{Nandy}. The difficulty is that $K(t)$ involves the Lanczos vectors of a large random matrix. The classical
+away when the spectrum is unfolded \cite{EHJP}. For the Gaussian $\beta$-ensembles with a uniform or a Haar
+distributed start there is an exact limit curve for large matrices, with its maximum above the plateau
+\cite{ShGauss}. Beyond these the evidence for large matrices is numerical, and analytic formulae rest on an
+assumption about the Krylov basis \cite{BDM}. For three levels exact results are known \cite{Nandy}. The difficulty is that $K(t)$ involves the Lanczos vectors of a large random matrix. The classical
 bounds of Guarneri \cite{Guar}, Combes \cite{Comb} and Last \cite{Last} need no such control, but they bound the growth
-of $K$ from below and do not say that it ever exceeds its long time average $\Kb$. The new step is to compare the two:
-for every $\lambda>0$,
+of $K$ from below and do not say that it ever exceeds its long time average $\Kb$. The step used here is to compare
+the two at a finite size and for a general $H$: for every $\lambda>0$,
 \[
 \lambda\int_0^\infty e^{-\lambda t}K(t)\,dt-\Kb=\sum_{a\ne b}c_ac_b\,n_{ab}\,\frac{\lambda^2}{\lambda^2+(E_a-E_b)^2},
 \]
@@ -126,8 +127,14 @@ hole is the peak.
 
 \subsection{Relation to other work}
 
-Analytic accounts of the peak so far rest on approximations: an effective description of the Lanczos coefficients
+Two analytic accounts of the peak rest on approximations: an effective description of the Lanczos coefficients
 \cite{EJX}, or the replacement of the Krylov basis of a chaotic spectrum by that of an equally spaced one, which
 expresses $K$ through the level spacing distributions \cite{BDM}. The latter also records the identity that the
 contributions of all pairs add up to zero at $t=0$. Neither bounds the error of its replacement, so neither shows that there is a
-peak. The argument here needs no description of the basis at all.
+peak. For the Gaussian $\beta$-ensembles with a uniform or a Haar distributed start there is a proof: $K(Ns)/N$
+converges to a limit, given through the $\mathrm{Sine}_\beta$ process, whose maximum lies above its value at large
+times, and for the orthogonal and unitary ensembles with a Haar start it has exactly one peak
+\cite[Theorems 1--3]{ShGauss}. The two proofs share one idea: a weighted area between the curve and its
+long time value tends to zero, while the curve starts from $0$. In \cite[Theorem 2]{ShGauss} the area vanishes
+because of the exact local limit of these ensembles; here it is controlled by the pairs of nearby levels, with no
+description of the basis at all.
