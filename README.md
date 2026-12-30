@@ -1,5 +1,7 @@
 # Level repulsion forces a peak in Krylov complexity
 
+Paper: [krylov-peak-level-repulsion.pdf](krylov-peak-level-repulsion.pdf)
+
 The paper (`krylov-peak-level-repulsion.pdf`, source `krylov-peak-level-repulsion.tex` and `body_*.tex`) by Yitzchak Shmalo, with the programs behind its figures
 and numbers.
 
